@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GESTION HUMANA Y NOMINA </title>
+  <link rel="stylesheet" href="../css/humanidades.css"/>
+  <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#f97316;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">GESTION HUMANA Y NOMINA</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Empleados</div>
+          <button class="nav-item" data-nav="empleados" onclick="showView('empleados')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Empleados
+            <span class="nav-badge" style="background:#f97316;">48</span>
+          </button>
+          <button class="nav-item" data-nav="contratos" onclick="showView('contratos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+            Contratos
+          </button>
+          <button class="nav-item" data-nav="vacaciones" onclick="showView('vacaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+            Vacaciones & Permisos
+            <span class="nav-badge orange">5</span>
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Nómina</div>
+          <button class="nav-item" data-nav="nomina" onclick="showView('nomina')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Liquidación Nómina
+          </button>
+          <button class="nav-item" data-nav="prestaciones" onclick="showView('prestaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Prestaciones Sociales
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Desarrollo</div>
+          <button class="nav-item" data-nav="capacitaciones" onclick="showView('capacitaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Capacitaciones
+          </button>
+          <button class="nav-item" data-nav="evaluaciones" onclick="showView('evaluaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Evaluaciones
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Análisis</div>
+          <button class="nav-item" data-nav="reportes" onclick="showView('reportes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reportes
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo degestion humana y nomina </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar empleado..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Celso Martínez</div><div class="user-chip-role">Admin</div></div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><span class="stat-trend up">↑ 3</span></div><div class="stat-value">48</div><div class="stat-label">Empleados Activos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stat-trend up">↑ 5%</span></div><div class="stat-value">$186M</div><div class="stat-label">Nómina Mensual</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="stat-trend down">↓ 1</span></div><div class="stat-value">5</div><div class="stat-label">Solicitudes Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg></div><span class="stat-trend up">↑ 2</span></div><div class="stat-value">8</div><div class="stat-label">Capacitaciones Activas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><span class="stat-trend flat">—</span></div><div class="stat-value">3</div><div class="stat-label">Contratos por Vencer</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/></svg></div><span class="stat-trend up">↑ 4%</span></div><div class="stat-value">89%</div><div class="stat-label">Satisfacción Laboral</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Empleados Recientes</div><div class="card-subtitle">Últimas vinculaciones</div></div><button class="btn btn-secondary btn-sm" onclick="showView('empleados')">Ver todos</button></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Nombre</th><th>Cargo</th><th>Área</th><th>Ingreso</th></tr></thead>
+              <tbody>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:#f97316;">SR</div>Sandra Ruiz</div></td><td class="td-muted">Analista RRHH</td><td><span class="badge orange">GEHNOM</span></td><td class="td-muted">10 Feb 2026</td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:#7c3aed;">DL</div>Diego López</div></td><td class="td-muted">Dev Backend</td><td><span class="badge cyan">TI</span></td><td class="td-muted">03 Feb 2026</td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:28px;height:28px;font-size:10px;background:#16a34a;">MO</div>María Ospina</div></td><td class="td-muted">Contadora</td><td><span class="badge green">CONPRE</span></td><td class="td-muted">20 Ene 2026</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Solicitudes Pendientes</div><div class="card-subtitle">Requieren aprobación</div></div><button class="btn btn-secondary btn-sm" onclick="showView('vacaciones')">Ver todas</button></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">C. Martínez — Vacaciones</div><div style="font-size:11px;color:var(--text-muted);">10 días · 01–10 Mar 2026</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobado','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazado','error')">✗</button></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">J. Márquez — Permiso</div><div style="font-size:11px;color:var(--text-muted);">1 día · 05 Mar 2026</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobado','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazado','error')">✗</button></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">A. González — Licencia</div><div style="font-size:11px;color:var(--text-muted);">3 días · 08–10 Mar 2026</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobado','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazado','error')">✗</button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Distribución por Área</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">TI / Sistemas</span><span style="font-size:12px;color:var(--text-muted);">12 emp.</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:25%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">COMPRO</span><span style="font-size:12px;color:var(--text-muted);">9 emp.</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill purple" style="width:19%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">GEHNOM</span><span style="font-size:12px;color:var(--text-muted);">8 emp.</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:17%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">CONPRE</span><span style="font-size:12px;color:var(--text-muted);">6 emp.</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:13%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Otros</span><span style="font-size:12px;color:var(--text-muted);">13 emp.</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:27%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Próximos Eventos</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">Cierre nómina Feb 2026</div><div style="font-size:11px;color:var(--text-muted);">Liquidación mensual</div></div><span class="badge red">1 DÍA</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">Vence contrato — D. López</div><div style="font-size:11px;color:var(--text-muted);">Renovación pendiente</div></div><span class="badge orange">7 DÍAS</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;"><div><div style="font-size:13px;font-weight:700;">Evaluación desempeño Q1</div><div style="font-size:11px;color:var(--text-muted);">Evaluación trimestral</div></div><span class="badge blue">15 DÍAS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EMPLEADOS ══ -->
+      <div id="view-empleados" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Empleados</h1><p>Directorio de personal activo</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-empleado')">+ Nuevo Empleado</button></div></div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos (48)</button><button class="tab-btn" onclick="activateTab(this)">Activos (45)</button><button class="tab-btn" onclick="activateTab(this)">En Prueba (3)</button><button class="tab-btn" onclick="activateTab(this)">Inactivos (2)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Cédula</th><th>Cargo</th><th>Área</th><th>Tipo Contrato</th><th>Salario</th><th>Ingreso</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td class="td-muted">Gerente General</td><td><span class="badge orange">GEHNOM</span></td><td class="td-muted">Indefinido</td><td class="td-muted">$8.500.000</td><td class="td-muted">01/01/2020</td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#7c3aed;">JM</div><strong>Jonathan Márquez</strong></div></td><td class="td-muted">10345678</td><td class="td-muted">Auditor SST</td><td><span class="badge red">SESATR</span></td><td class="td-muted">Indefinido</td><td class="td-muted">$4.200.000</td><td class="td-muted">15/06/2022</td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#16a34a;">AG</div><strong>Ana González</strong></div></td><td class="td-muted">10456789</td><td class="td-muted">Editora Documental</td><td><span class="badge blue">GEDCAL</span></td><td class="td-muted">Fijo</td><td class="td-muted">$3.100.000</td><td class="td-muted">10/03/2023</td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#f97316;">SR</div><strong>Sandra Ruiz</strong></div></td><td class="td-muted">10567890</td><td class="td-muted">Analista RRHH</td><td><span class="badge orange">GEHNOM</span></td><td class="td-muted">Prueba</td><td class="td-muted">$2.800.000</td><td class="td-muted">10/02/2026</td><td><span class="badge yellow">EN PRUEBA</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#0891b2;">DL</div><strong>Diego López</strong></div></td><td class="td-muted">10678901</td><td class="td-muted">Dev Backend</td><td><span class="badge cyan">TI</span></td><td class="td-muted">Fijo</td><td class="td-muted">$5.600.000</td><td class="td-muted">03/02/2026</td><td><span class="badge yellow">EN PRUEBA</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CONTRATOS ══ -->
+      <div id="view-contratos" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Contratos</h1><p>Gestión de contratos laborales</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-contrato')">+ Nuevo Contrato</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">38</div><div class="stat-label">Indefinidos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">7</div><div class="stat-label">A Término Fijo</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">En Período de Prueba</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">3</div><div class="stat-label">Por Vencer (30 días)</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Tipo</th><th>Inicio</th><th>Vencimiento</th><th>Salario</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Celso Martínez</strong></td><td><span class="badge green">INDEFINIDO</span></td><td class="td-muted">01/01/2020</td><td class="td-muted">—</td><td class="td-muted">$8.500.000</td><td><span class="badge green">VIGENTE</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Diego López</strong></td><td><span class="badge blue">FIJO</span></td><td class="td-muted">03/02/2026</td><td class="td-muted">02/03/2026</td><td class="td-muted">$5.600.000</td><td><span class="badge red">POR VENCER</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Renovando contrato...','info')">Renovar</button></td></tr>
+            <tr><td><strong>Ana González</strong></td><td><span class="badge blue">FIJO</span></td><td class="td-muted">10/03/2023</td><td class="td-muted">09/03/2026</td><td class="td-muted">$3.100.000</td><td><span class="badge orange">PRÓXIMO</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Renovando contrato...','info')">Renovar</button></td></tr>
+            <tr><td><strong>Sandra Ruiz</strong></td><td><span class="badge yellow">PRUEBA</span></td><td class="td-muted">10/02/2026</td><td class="td-muted">10/04/2026</td><td class="td-muted">$2.800.000</td><td><span class="badge green">VIGENTE</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ VACACIONES ══ -->
+      <div id="view-vacaciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Vacaciones & Permisos</h1><p>Solicitudes y calendario de ausencias</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-solicitud')">+ Nueva Solicitud</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">5</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">12</div><div class="stat-label">Aprobadas (mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">3</div><div class="stat-label">En Curso</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">2</div><div class="stat-label">Rechazadas</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Tipo</th><th>Desde</th><th>Hasta</th><th>Días</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>C. Martínez</strong></td><td><span class="badge blue">VACACIONES</span></td><td class="td-muted">01/03/2026</td><td class="td-muted">10/03/2026</td><td class="td-muted">10</td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobado','success')">✓ Aprobar</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazado','error')">✗</button></div></td></tr>
+            <tr><td><strong>J. Márquez</strong></td><td><span class="badge yellow">PERMISO</span></td><td class="td-muted">05/03/2026</td><td class="td-muted">05/03/2026</td><td class="td-muted">1</td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobado','success')">✓ Aprobar</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazado','error')">✗</button></div></td></tr>
+            <tr><td><strong>S. Ruiz</strong></td><td><span class="badge blue">VACACIONES</span></td><td class="td-muted">15/03/2026</td><td class="td-muted">20/03/2026</td><td class="td-muted">6</td><td><span class="badge green">APROBADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ NÓMINA ══ -->
+      <div id="view-nomina" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Liquidación de Nómina</h1><p>Nómina del período Febrero 2026</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Generando desprendibles...','info')">Desprendibles</button><button class="btn btn-primary btn-sm" onclick="showToast('Nómina cerrada correctamente','success')">Cerrar Nómina</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 5%</span></div><div class="stat-value">$186M</div><div class="stat-label">Total Devengado</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">$28M</div><div class="stat-label">Total Deducciones</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">$158M</div><div class="stat-label">Total Neto a Pagar</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">48</div><div class="stat-label">Empleados Liquidados</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Salario Base</th><th>Horas Extra</th><th>Aux. Transp.</th><th>Total Dev.</th><th>Salud</th><th>Pensión</th><th>Neto a Pagar</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Celso Martínez</strong></td><td class="td-muted">$8.500.000</td><td class="td-muted">$0</td><td class="td-muted">$0</td><td class="td-muted">$8.500.000</td><td class="td-muted">$340.000</td><td class="td-muted">$340.000</td><td><strong>$7.820.000</strong></td></tr>
+            <tr><td><strong>Jonathan Márquez</strong></td><td class="td-muted">$4.200.000</td><td class="td-muted">$320.000</td><td class="td-muted">$0</td><td class="td-muted">$4.520.000</td><td class="td-muted">$180.800</td><td class="td-muted">$180.800</td><td><strong>$4.158.400</strong></td></tr>
+            <tr><td><strong>Ana González</strong></td><td class="td-muted">$3.100.000</td><td class="td-muted">$0</td><td class="td-muted">$162.000</td><td class="td-muted">$3.262.000</td><td class="td-muted">$130.480</td><td class="td-muted">$130.480</td><td><strong>$3.001.040</strong></td></tr>
+            <tr><td><strong>Sandra Ruiz</strong></td><td class="td-muted">$2.800.000</td><td class="td-muted">$0</td><td class="td-muted">$162.000</td><td class="td-muted">$2.962.000</td><td class="td-muted">$118.480</td><td class="td-muted">$118.480</td><td><strong>$2.725.040</strong></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ PRESTACIONES ══ -->
+      <div id="view-prestaciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Prestaciones Sociales</h1><p>Cálculo de cesantías, primas e intereses</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Calculando...','info')">Calcular Todo</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">$42M</div><div class="stat-label">Cesantías Acumuladas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">$5M</div><div class="stat-label">Intereses Cesantías</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">$93M</div><div class="stat-label">Prima de Servicios</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">$24M</div><div class="stat-label">Vacaciones Acumuladas</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Salario Base</th><th>Días Trab.</th><th>Cesantías</th><th>Int. Ces.</th><th>Prima</th><th>Vacaciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Celso Martínez</strong></td><td class="td-muted">$8.500.000</td><td class="td-muted">365</td><td class="td-muted">$8.500.000</td><td class="td-muted">$1.020.000</td><td class="td-muted">$8.500.000</td><td class="td-muted">$4.250.000</td></tr>
+            <tr><td><strong>Jonathan Márquez</strong></td><td class="td-muted">$4.200.000</td><td class="td-muted">365</td><td class="td-muted">$4.200.000</td><td class="td-muted">$504.000</td><td class="td-muted">$4.200.000</td><td class="td-muted">$2.100.000</td></tr>
+            <tr><td><strong>Ana González</strong></td><td class="td-muted">$3.100.000</td><td class="td-muted">310</td><td class="td-muted">$2.630.000</td><td class="td-muted">$315.600</td><td class="td-muted">$2.630.000</td><td class="td-muted">$1.315.000</td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CAPACITACIONES ══ -->
+      <div id="view-capacitaciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Capacitaciones</h1><p>Plan de formación y desarrollo del personal</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-capacitacion')">+ Nueva Capacitación</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">8</div><div class="stat-label">En Curso</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">24</div><div class="stat-label">Completadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Programadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">142</div><div class="stat-label">Horas Formación</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Capacitación</th><th>Modalidad</th><th>Fecha</th><th>Participantes</th><th>Progreso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Excel Avanzado</strong></td><td class="td-muted">Virtual</td><td class="td-muted">Feb–Mar 2026</td><td class="td-muted">12</td><td><div class="progress-wrap" style="min-width:100px;"><div class="progress-bar"><div class="progress-fill blue" style="width:65%"></div></div><span class="progress-label">65%</span></div></td><td><span class="badge blue">EN CURSO</span></td></tr>
+            <tr><td><strong>Normas ISO 9001</strong></td><td class="td-muted">Presencial</td><td class="td-muted">15–17 Mar 2026</td><td class="td-muted">8</td><td><div class="progress-wrap" style="min-width:100px;"><div class="progress-bar"><div class="progress-fill orange" style="width:0%"></div></div><span class="progress-label">0%</span></div></td><td><span class="badge orange">PROGRAMADO</span></td></tr>
+            <tr><td><strong>Seguridad Informática</strong></td><td class="td-muted">Virtual</td><td class="td-muted">Ene 2026</td><td class="td-muted">20</td><td><div class="progress-wrap" style="min-width:100px;"><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div><span class="progress-label">100%</span></div></td><td><span class="badge green">COMPLETADO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ EVALUACIONES ══ -->
+      <div id="view-evaluaciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Evaluaciones de Desempeño</h1><p>Q1 2026 — En progreso</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="showToast('Función disponible próximamente','info')">+ Nueva Evaluación</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">18</div><div class="stat-label">Completadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">20</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">4.2</div><div class="stat-label">Prom. General /5</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"></div></div><div class="stat-value">89%</div><div class="stat-label">Satisfacción</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Cargo</th><th>Evaluador</th><th>Puntaje</th><th>Resultado</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Celso Martínez</strong></td><td class="td-muted">Gerente General</td><td class="td-muted">Junta Directiva</td><td class="td-muted">4.8 / 5</td><td><span class="badge green">EXCELENTE</span></td><td><span class="badge green">COMPLETADO</span></td></tr>
+            <tr><td><strong>Jonathan Márquez</strong></td><td class="td-muted">Auditor SST</td><td class="td-muted">C. Martínez</td><td class="td-muted">4.1 / 5</td><td><span class="badge blue">BUENO</span></td><td><span class="badge green">COMPLETADO</span></td></tr>
+            <tr><td><strong>Ana González</strong></td><td class="td-muted">Editora Documental</td><td class="td-muted">C. Martínez</td><td class="td-muted">4.4 / 5</td><td><span class="badge green">EXCELENTE</span></td><td><span class="badge green">COMPLETADO</span></td></tr>
+            <tr><td><strong>Sandra Ruiz</strong></td><td class="td-muted">Analista RRHH</td><td class="td-muted">C. Martínez</td><td class="td-muted">—</td><td><span class="badge gray">—</span></td><td><span class="badge orange">PENDIENTE</span></td></tr>
+            <tr><td><strong>Diego López</strong></td><td class="td-muted">Dev Backend</td><td class="td-muted">Líder TI</td><td class="td-muted">—</td><td><span class="badge gray">—</span></td><td><span class="badge orange">PENDIENTE</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ REPORTES ══ -->
+      <div id="view-reportes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Reportes</h1><p>Estadísticas y métricas del módulo GEHNOM</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 3%</span></div><div class="stat-value">2.1%</div><div class="stat-label">Rotación de Personal</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 2%</span></div><div class="stat-value">97.4%</div><div class="stat-label">Asistencia Promedio</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend flat">—</span></div><div class="stat-value">4.2</div><div class="stat-label">NPS Empleados</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div><span class="stat-trend up">↑ 8%</span></div><div class="stat-value">$3.9M</div><div class="stat-label">Salario Promedio</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Evolución Nómina</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Sep 2025</span><span class="td-muted">$170M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:75%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Oct 2025</span><span class="td-muted">$172M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:77%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Nov 2025</span><span class="td-muted">$175M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:78%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Dic 2025</span><span class="td-muted">$190M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:85%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Ene 2026</span><span class="td-muted">$177M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:79%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Feb 2026</span><span class="td-muted">$186M</span></div><div class="progress-bar"><div class="progress-fill orange" style="width:83%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Tipo de Contrato</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Indefinido</span><span style="font-size:12px;color:var(--text-muted);">38 · 79%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:79%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">A Término Fijo</span><span style="font-size:12px;color:var(--text-muted);">7 · 15%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:15%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Período de Prueba</span><span style="font-size:12px;color:var(--text-muted);">3 · 6%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:6%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-nuevo-empleado" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Empleado</div><div class="modal-subtitle">Registrar vinculación laboral</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000–9999999999"/></div>
+      <div class="form-group"><label class="form-label">Tipo Contrato <span>*</span></label><select class="form-select"><option>Indefinido</option><option>Fijo</option><option>Período de Prueba</option><option>Obra o Labor</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Cargo <span>*</span></label><input class="form-input" type="text" placeholder="Cargo o posición"/></div>
+      <div class="form-group"><label class="form-label">Área <span>*</span></label><select class="form-select"><option>GEHNOM</option><option>GEDCAL</option><option>CONPRE</option><option>SESATR</option><option>COMPRO</option><option>TI</option></select></div>
+      <div class="form-group"><label class="form-label">Salario <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Fecha Ingreso <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="empleado@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="300 000 0000"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-empleado')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Empleado registrado','success');closeAppModal('modal-nuevo-empleado')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-empleado" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:14px;"><div class="avatar" style="width:48px;height:48px;font-size:16px;background:#f97316;">CM</div><div><div class="modal-title">Celso Martínez</div><div class="modal-subtitle">Gerente General · GEHNOM</div></div></div>
+      <button class="modal-close" onclick="closeAppModal('modal-ver-empleado')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula</label><input class="form-input" value="10234567" readonly/></div>
+      <div class="form-group"><label class="form-label">Estado</label><input class="form-input" value="ACTIVO" readonly/></div>
+      <div class="form-group"><label class="form-label">Salario</label><input class="form-input" value="$8.500.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Tipo Contrato</label><input class="form-input" value="Indefinido" readonly/></div>
+      <div class="form-group"><label class="form-label">Fecha Ingreso</label><input class="form-input" value="01/01/2020" readonly/></div>
+      <div class="form-group"><label class="form-label">Antigüedad</label><input class="form-input" value="6 años 1 mes" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-empleado')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Editando...','info')">Editar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-solicitud" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Solicitud</div><div class="modal-subtitle">Vacación, permiso o licencia</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-solicitud')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Empleado <span>*</span></label><select class="form-select"><option>Celso Martínez</option><option>Jonathan Márquez</option><option>Ana González</option><option>Sandra Ruiz</option></select></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Vacaciones</option><option>Permiso</option><option>Licencia</option><option>Incapacidad</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Inicio <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Fecha Fin <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group form-full"><label class="form-label">Motivo</label><textarea class="form-textarea" placeholder="Descripción del motivo..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-solicitud')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Solicitud enviada','success');closeAppModal('modal-nueva-solicitud')">Enviar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-capacitacion" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Capacitación</div><div class="modal-subtitle">Registrar plan de formación</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-capacitacion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombre de la capacitación"/></div>
+      <div class="form-group"><label class="form-label">Modalidad <span>*</span></label><select class="form-select"><option>Virtual</option><option>Presencial</option><option>Híbrida</option></select></div>
+      <div class="form-group"><label class="form-label">Duración (horas)</label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Fecha Inicio <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Fecha Fin</label><input class="form-input" type="date"/></div>
+      <div class="form-group form-full"><label class="form-label">Descripción</label><textarea class="form-textarea" placeholder="Objetivos y contenido..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-capacitacion')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Capacitación registrada','success');closeAppModal('modal-nueva-capacitacion')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-contrato" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Contrato</div><div class="modal-subtitle">Registrar contrato laboral</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-contrato')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Empleado <span>*</span></label><select class="form-select"><option>Celso Martínez</option><option>Jonathan Márquez</option><option>Ana González</option><option>Sandra Ruiz</option><option>Diego López</option></select></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Indefinido</option><option>A Término Fijo</option><option>Período de Prueba</option><option>Obra o Labor</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Inicio <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Fecha Fin</label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Salario <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Cargo <span>*</span></label><input class="form-input" type="text" placeholder="Cargo o posición"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-contrato')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Contrato registrado','success');closeAppModal('modal-nuevo-contrato')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/humanidades.js"></script>
+<script src="../js/oscuro.js"></script>
+</body>
+</html>

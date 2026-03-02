@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDC – Inicio de Sesión</title>
+  <link rel="stylesheet" href="css/login.css" />
+  <script src="js/oscuro.js" defer></script>
+  <script src="js/proteccion.js" defer></script>
+</head>
+<body>
+
+  <div class="dark-toggle-fixed">
+    <button class="icon-btn" onclick="toggleDark()">
+      <svg id="dark-icon-login" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="auth-card">
+      <div class="auth-blob t"></div>
+      <div class="auth-blob b"></div>
+
+      <div style="text-align:center; margin-bottom:32px; position:relative;">
+        <div class="auth-logo-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <polyline points="8 13 10.5 15.5 16 10"/>
+          </svg>
+        </div>
+        <h2 class="auth-title">SISTEMA DE CALIDAD</h2>
+        <div class="auth-subtitle"><span class="auth-badge">GESTIÓN DOCUMENTAL</span></div>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="user-input">Usuario</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="user-input" class="form-input" type="text" placeholder="usuario@sistema" autocomplete="username" required />
+          </div>
+          <span id="user-error" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pw-input">Contraseña</label>
+          <div class="input-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="pw-input" class="form-input" type="password" placeholder="••••••••" autocomplete="current-password" style="padding-right:48px" required />
+            <button type="button" class="pw-toggle" onclick="togglePw()">
+              <svg id="pw-eye" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span id="pass-error" class="field-error"></span>
+        </div>
+
+        <div class="remember-row">
+          <a href="src/recuperar.html" class="forgot-link">¿Olvidó su contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Iniciar Sesión
+        </button>
+      </form>
+    </div>
+    <p class="copyright">© 2026 ADSO – Sistema de Gestión Documental y Calidad</p>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

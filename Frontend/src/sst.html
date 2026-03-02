@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seguridad y Salud en el Trabajo</title>
+  <link rel="stylesheet" href="../css/sst.css"/>
+  <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#dc2626;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">SST</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Seguridad</div>
+          <button class="nav-item" data-nav="incidentes" onclick="showView('incidentes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Incidentes & Accidentes
+            <span class="nav-badge" style="background:#dc2626;">2</span>
+          </button>
+          <button class="nav-item" data-nav="riesgos" onclick="showView('riesgos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            Matriz de Riesgos
+          </button>
+          <button class="nav-item" data-nav="inspecciones" onclick="showView('inspecciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Inspecciones
+            <span class="nav-badge orange">3</span>
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Personal</div>
+          <button class="nav-item" data-nav="epp" onclick="showView('epp')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            EPP & Dotación
+          </button>
+          <button class="nav-item" data-nav="capacitaciones" onclick="showView('capacitaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Capacitaciones SST
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Análisis</div>
+          <button class="nav-item" data-nav="indicadores" onclick="showView('indicadores')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Indicadores
+          </button>
+          <button class="nav-item" data-nav="usuarios" onclick="showView('usuarios')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Usuarios & Roles
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo de SST</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Jonathan Márquez</div><div class="user-chip-role">Auditor SST</div></div>
+          <div class="avatar" style="background:#dc2626;">JM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <!-- Alerta crítica -->
+        <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div style="flex:1;"><span style="font-size:13px;font-weight:800;color:#dc2626;">ALERTA:</span> <span style="font-size:13px;color:#7f1d1d;">2 incidentes sin investigación completa — Requieren atención inmediata.</span></div>
+          <button class="btn btn-sm" style="background:#dc2626;color:white;border:none;font-size:12px;" onclick="showView('incidentes')">Ver Incidentes</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="stat-trend up">↑ 12 días</span></div><div class="stat-value">142</div><div class="stat-label">Días Sin Accidentes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><span class="stat-trend flat">—</span></div><div class="stat-value">2</div><div class="stat-label">Incidentes Abiertos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg></div><span class="stat-trend down">↓ 1</span></div><div class="stat-value">3</div><div class="stat-label">Inspecciones Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/></svg></div><span class="stat-trend up">↑ 2</span></div><div class="stat-value">8</div><div class="stat-label">Capacitaciones SST</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="stat-trend up">↑ 4%</span></div><div class="stat-value">94%</div><div class="stat-label">Cobertura EPP</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="stat-trend up">↑ 8%</span></div><div class="stat-value">87%</div><div class="stat-label">Cumplimiento SG-SST</div></div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Incidentes Recientes</div><div class="card-subtitle">Últimos 30 días</div></div><button class="btn btn-secondary btn-sm" onclick="showView('incidentes')">Ver todos</button></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="padding:12px;background:#fef2f2;border-radius:10px;border:1.5px solid #fca5a5;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;color:#991b1b;">Accidente leve — Bodega</div><div style="font-size:11px;color:var(--text-muted);">20/02/2026 · M. Vega · En investigación</div></div><span class="badge red">ACCIDENTE</span></div>
+              <div style="padding:12px;background:#fff7ed;border-radius:10px;border:1.5px solid #fed7aa;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;color:#9a3412;">Casi accidente — Escalera</div><div style="font-size:11px;color:var(--text-muted);">15/02/2026 · R. Pardo · Sin cerrar</div></div><span class="badge orange">INCIDENTE</span></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Condición insegura — Zona eléctrica</div><div style="font-size:11px;color:var(--text-muted);">10/02/2026 · Reportado anónimo · Cerrado</div></div><span class="badge green">CERRADO</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Inspecciones del Mes</div><div class="card-subtitle">Programadas vs ejecutadas</div></div><button class="btn btn-secondary btn-sm" onclick="showView('inspecciones')">Ver todas</button></div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Ejecutadas</span><span style="font-size:12px;color:var(--text-muted);">9 / 12 · 75%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:75%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Hallazgos Cerrados</span><span style="font-size:12px;color:var(--text-muted);">18 / 24 · 75%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:75%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Capacitaciones SST</span><span style="font-size:12px;color:var(--text-muted);">8 / 10 · 80%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:80%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Dotación Entregada</span><span style="font-size:12px;color:var(--text-muted);">45 / 48 · 94%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:94%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Riesgos Críticos</div><div class="card-subtitle">Prioridad alta / muy alta</div></div>
+            <div class="table-wrap" style="border:none;">
+              <table><thead><tr><th>Riesgo</th><th>Área</th><th>Nivel</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Caída a distinto nivel</strong></td><td class="td-muted">Bodega</td><td><span class="badge red">MUY ALTO</span></td><td><span class="badge orange">EN CONTROL</span></td></tr>
+                <tr><td><strong>Contacto eléctrico</strong></td><td class="td-muted">Sala servidores</td><td><span class="badge red">ALTO</span></td><td><span class="badge orange">EN CONTROL</span></td></tr>
+                <tr><td><strong>Carga física postural</strong></td><td class="td-muted">Oficinas</td><td><span class="badge orange">ALTO</span></td><td><span class="badge green">CONTROLADO</span></td></tr>
+                <tr><td><strong>Estrés laboral</strong></td><td class="td-muted">General</td><td><span class="badge yellow">MEDIO</span></td><td><span class="badge green">CONTROLADO</span></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Próximas Actividades</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">Simulacro de evacuación</div><div style="font-size:11px;color:var(--text-muted);">Toda la empresa</div></div><span class="badge red">3 DÍAS</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">Capacitación: Trabajo en alturas</div><div style="font-size:11px;color:var(--text-muted);">Área Bodega · 6 personas</div></div><span class="badge orange">7 DÍAS</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;"><div><div style="font-size:13px;font-weight:700;">Inspección Botiquines</div><div style="font-size:11px;color:var(--text-muted);">Todos los pisos</div></div><span class="badge yellow">10 DÍAS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ INCIDENTES ══ -->
+      <div id="view-incidentes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Incidentes & Accidentes</h1><p>Registro y seguimiento de eventos de seguridad</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-incidente')">+ Reportar Evento</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 12</span></div><div class="stat-value">142</div><div class="stat-label">Días Sin AT</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">1</div><div class="stat-label">Accidentes (año)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">4</div><div class="stat-label">Incidentes (año)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">2</div><div class="stat-label">En Investigación</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos</button><button class="tab-btn" onclick="activateTab(this)">Accidentes</button><button class="tab-btn" onclick="activateTab(this)">Incidentes</button><button class="tab-btn" onclick="activateTab(this)">Cerrados</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>ID</th><th>Tipo</th><th>Descripción</th><th>Empleado</th><th>Área</th><th>Fecha</th><th>Severidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">EVT-001</td><td><span class="badge red">ACCIDENTE</span></td><td><strong>Caída leve en bodega</strong></td><td class="td-muted">M. Vega</td><td class="td-muted">Bodega</td><td class="td-muted">20/02/2026</td><td><span class="badge orange">LEVE</span></td><td><span class="badge red">EN INVEST.</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-incidente')">Investigar</button></td></tr>
+            <tr><td class="td-mono">EVT-002</td><td><span class="badge orange">INCIDENTE</span></td><td><strong>Casi accidente escalera</strong></td><td class="td-muted">R. Pardo</td><td class="td-muted">Pasillo 2</td><td class="td-muted">15/02/2026</td><td><span class="badge yellow">BAJO</span></td><td><span class="badge orange">ABIERTO</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-incidente')">Gestionar</button></td></tr>
+            <tr><td class="td-mono">EVT-003</td><td><span class="badge yellow">CONDICIÓN</span></td><td><strong>Zona eléctrica sin señalizar</strong></td><td class="td-muted">Anónimo</td><td class="td-muted">Sala servidores</td><td class="td-muted">10/02/2026</td><td><span class="badge red">ALTO</span></td><td><span class="badge green">CERRADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">EVT-004</td><td><span class="badge orange">INCIDENTE</span></td><td><strong>Derrame producto limpieza</strong></td><td class="td-muted">S. Ruiz</td><td class="td-muted">Cocina</td><td class="td-muted">05/02/2026</td><td><span class="badge green">MUY LEVE</span></td><td><span class="badge green">CERRADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ MATRIZ DE RIESGOS ══ -->
+      <div id="view-riesgos" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Matriz de Riesgos</h1><p>Identificación y valoración de riesgos laborales</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-riesgo')">+ Nuevo Riesgo</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">4</div><div class="stat-label">Riesgos Muy Altos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">8</div><div class="stat-label">Riesgos Altos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"></div></div><div class="stat-value">14</div><div class="stat-label">Riesgos Medios</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">22</div><div class="stat-label">Riesgos Bajos</div></div>
+        </div>
+        <!-- Tabla de colores de riesgo -->
+        <div class="card" style="margin-bottom:20px;padding:16px;">
+          <div class="card-title" style="margin-bottom:12px;">Mapa de Calor de Riesgos</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+            <div style="padding:10px;text-align:center;background:#dcfce7;border-radius:8px;font-size:11px;font-weight:700;color:#166534;">BAJO<br/>22</div>
+            <div style="padding:10px;text-align:center;background:#dcfce7;border-radius:8px;font-size:11px;font-weight:700;color:#166534;">BAJO<br/>0</div>
+            <div style="padding:10px;text-align:center;background:#fef9c3;border-radius:8px;font-size:11px;font-weight:700;color:#854d0e;">MEDIO<br/>14</div>
+            <div style="padding:10px;text-align:center;background:#ffedd5;border-radius:8px;font-size:11px;font-weight:700;color:#9a3412;">ALTO<br/>8</div>
+            <div style="padding:10px;text-align:center;background:#fee2e2;border-radius:8px;font-size:11px;font-weight:700;color:#991b1b;">MUY ALTO<br/>4</div>
+          </div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos (48)</button><button class="tab-btn" onclick="activateTab(this)">Muy Alto (4)</button><button class="tab-btn" onclick="activateTab(this)">Alto (8)</button><button class="tab-btn" onclick="activateTab(this)">Medio (14)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Peligro</th><th>Fuente</th><th>Área</th><th>Probabilidad</th><th>Impacto</th><th>Nivel</th><th>Control</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Caída a distinto nivel</strong></td><td class="td-muted">Escaleras / estantes</td><td class="td-muted">Bodega</td><td><span class="badge orange">POSIBLE</span></td><td><span class="badge red">GRAVE</span></td><td><span class="badge red">MUY ALTO</span></td><td class="td-muted">Antideslizante, baranda</td><td><span class="badge orange">EN CONTROL</span></td></tr>
+            <tr><td><strong>Contacto eléctrico</strong></td><td class="td-muted">Instalaciones eléctricas</td><td class="td-muted">Sala servidores</td><td><span class="badge yellow">IMPROBABLE</span></td><td><span class="badge red">MUY GRAVE</span></td><td><span class="badge red">ALTO</span></td><td class="td-muted">Señalización, bloqueo</td><td><span class="badge orange">EN CONTROL</span></td></tr>
+            <tr><td><strong>Carga física / postural</strong></td><td class="td-muted">Trabajo en silla prolongado</td><td class="td-muted">Oficinas</td><td><span class="badge red">PROBABLE</span></td><td><span class="badge orange">MODERADO</span></td><td><span class="badge orange">ALTO</span></td><td class="td-muted">Pausas activas, ergonomía</td><td><span class="badge green">CONTROLADO</span></td></tr>
+            <tr><td><strong>Estrés laboral</strong></td><td class="td-muted">Carga de trabajo, plazos</td><td class="td-muted">General</td><td><span class="badge red">PROBABLE</span></td><td><span class="badge yellow">LEVE</span></td><td><span class="badge yellow">MEDIO</span></td><td class="td-muted">Pausas, clima laboral</td><td><span class="badge green">CONTROLADO</span></td></tr>
+            <tr><td><strong>Incendio</strong></td><td class="td-muted">Instalaciones / equipos</td><td class="td-muted">General</td><td><span class="badge yellow">IMPROBABLE</span></td><td><span class="badge red">MUY GRAVE</span></td><td><span class="badge red">MUY ALTO</span></td><td class="td-muted">Extintores, detectores, simulacros</td><td><span class="badge orange">EN CONTROL</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ INSPECCIONES ══ -->
+      <div id="view-inspecciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Inspecciones</h1><p>Inspecciones de seguridad programadas y ejecutadas</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-inspeccion')">+ Nueva Inspección</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">9</div><div class="stat-label">Ejecutadas (mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">6</div><div class="stat-label">Hallazgos Abiertos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">18</div><div class="stat-label">Hallazgos Cerrados</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas</button><button class="tab-btn" onclick="activateTab(this)">Pendientes (3)</button><button class="tab-btn" onclick="activateTab(this)">Ejecutadas (9)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Inspección</th><th>Área</th><th>Responsable</th><th>Fecha Plan.</th><th>Fecha Eje.</th><th>Hallazgos</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Botiquines y primeros auxilios</strong></td><td class="td-muted">Todos los pisos</td><td class="td-muted">J. Márquez</td><td class="td-muted">05/03/2026</td><td class="td-muted">—</td><td class="td-muted">—</td><td><span class="badge orange">PENDIENTE</span></td><td><button class="btn btn-primary btn-sm" onclick="showToast('Abriendo inspección...','info')">Ejecutar</button></td></tr>
+            <tr><td><strong>Extintores y señalización</strong></td><td class="td-muted">General</td><td class="td-muted">J. Márquez</td><td class="td-muted">28/02/2026</td><td class="td-muted">—</td><td class="td-muted">—</td><td><span class="badge red">VENCIDA</span></td><td><button class="btn btn-primary btn-sm" onclick="showToast('Abriendo inspección...','info')">Ejecutar</button></td></tr>
+            <tr><td><strong>Condiciones de Bodega</strong></td><td class="td-muted">Bodega</td><td class="td-muted">J. Márquez</td><td class="td-muted">20/02/2026</td><td class="td-muted">21/02/2026</td><td class="td-muted">4 hallazgos</td><td><span class="badge blue">EN SEGUIM.</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-inspeccion')">Ver</button></td></tr>
+            <tr><td><strong>Ergonomía puestos de trabajo</strong></td><td class="td-muted">Oficinas</td><td class="td-muted">J. Márquez</td><td class="td-muted">10/02/2026</td><td class="td-muted">10/02/2026</td><td class="td-muted">2 hallazgos</td><td><span class="badge green">CERRADA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ EPP & DOTACIÓN ══ -->
+      <div id="view-epp" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>EPP & Dotación</h1><p>Entrega y control de elementos de protección personal</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-entregar-epp')">+ Registrar Entrega</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 4%</span></div><div class="stat-value">94%</div><div class="stat-label">Cobertura EPP</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Sin Dotación Completa</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">45</div><div class="stat-label">Entregas Realizadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">$8.4M</div><div class="stat-label">Inversión EPP (año)</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empleado</th><th>Cargo</th><th>Casco</th><th>Guantes</th><th>Gafas</th><th>Calzado Seg.</th><th>Chaleco</th><th>Últ. Entrega</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>M. Vega</strong></td><td class="td-muted">Almacenista</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td class="td-muted">Jan 2026</td><td><span class="badge green">COMPLETO</span></td></tr>
+            <tr><td><strong>R. Pardo</strong></td><td class="td-muted">Comprador</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">⬜</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td class="td-muted">Jan 2026</td><td><span class="badge orange">INCOMPLETO</span></td></tr>
+            <tr><td><strong>C. Martínez</strong></td><td class="td-muted">Gerente</td><td style="text-align:center;">⬜</td><td style="text-align:center;">⬜</td><td style="text-align:center;">⬜</td><td style="text-align:center;">⬜</td><td style="text-align:center;">⬜</td><td class="td-muted">—</td><td><span class="badge gray">NO APLICA</span></td></tr>
+            <tr><td><strong>J. Márquez</strong></td><td class="td-muted">Auditor SST</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td style="text-align:center;">✅</td><td class="td-muted">Feb 2026</td><td><span class="badge green">COMPLETO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CAPACITACIONES SST ══ -->
+      <div id="view-capacitaciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Capacitaciones SST</h1><p>Formación en seguridad y salud en el trabajo</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-capacitacion')">+ Nueva Capacitación</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">8</div><div class="stat-label">En Curso</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">18</div><div class="stat-label">Completadas (año)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">2</div><div class="stat-label">Programadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">96%</div><div class="stat-label">Cobertura Personal</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Capacitación</th><th>Tipo</th><th>Fecha</th><th>Asistentes</th><th>Horas</th><th>Progreso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Trabajo en alturas nivel básico</strong></td><td><span class="badge red">OBLIGATORIA</span></td><td class="td-muted">07/03/2026</td><td class="td-muted">6</td><td class="td-muted">8h</td><td><div class="progress-wrap" style="min-width:90px;"><div class="progress-bar"><div class="progress-fill orange" style="width:0%"></div></div><span class="progress-label">0%</span></div></td><td><span class="badge orange">PROG.</span></td></tr>
+            <tr><td><strong>Brigada de emergencias</strong></td><td><span class="badge red">OBLIGATORIA</span></td><td class="td-muted">Feb 2026</td><td class="td-muted">12</td><td class="td-muted">16h</td><td><div class="progress-wrap" style="min-width:90px;"><div class="progress-bar"><div class="progress-fill blue" style="width:60%"></div></div><span class="progress-label">60%</span></div></td><td><span class="badge blue">EN CURSO</span></td></tr>
+            <tr><td><strong>Uso correcto de EPP</strong></td><td><span class="badge orange">INDUCTIVA</span></td><td class="td-muted">Ene 2026</td><td class="td-muted">20</td><td class="td-muted">4h</td><td><div class="progress-wrap" style="min-width:90px;"><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div><span class="progress-label">100%</span></div></td><td><span class="badge green">COMPLETA</span></td></tr>
+            <tr><td><strong>Primeros auxilios básicos</strong></td><td><span class="badge red">OBLIGATORIA</span></td><td class="td-muted">Dic 2025</td><td class="td-muted">15</td><td class="td-muted">8h</td><td><div class="progress-wrap" style="min-width:90px;"><div class="progress-bar"><div class="progress-fill green" style="width:100%"></div></div><span class="progress-label">100%</span></div></td><td><span class="badge green">COMPLETA</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ INDICADORES ══ -->
+      <div id="view-indicadores" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Indicadores</h1><p>Métricas y KPIs del SG-SST</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando informe...','info')">Exportar Informe</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 12</span></div><div class="stat-value">142</div><div class="stat-label">Días Sin AT</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 8%</span></div><div class="stat-value">87%</div><div class="stat-label">Cumplimiento SG-SST</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend down">↓ 2</span></div><div class="stat-value">0.42</div><div class="stat-label">Tasa Accidentalidad</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div><span class="stat-trend up">↑ 4%</span></div><div class="stat-value">96%</div><div class="stat-label">Cobertura Capacitación</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Índices de Accidentalidad</div><div class="card-subtitle">Calculados sobre 240.000 h/hombre trabajadas</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">IF — Índice de Frecuencia</span><strong style="color:#16a34a;">4.17</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: < 8.0 · Referencia sector: 6.5</div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">IG — Índice de Gravedad</span><strong style="color:#16a34a;">0.00</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: < 25.0 · Días perdidos: 0</div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">ILI — Incapacidad Laboral Indefinida</span><strong style="color:#16a34a;">0%</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Sin incapacidades permanentes</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Cumplimiento SG-SST</div><div class="card-subtitle">Por ciclo PHVA</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Planear</span><span style="font-size:12px;color:var(--text-muted);">92%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:92%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Hacer</span><span style="font-size:12px;color:var(--text-muted);">88%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:88%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Verificar</span><span style="font-size:12px;color:var(--text-muted);">82%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:82%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Actuar</span><span style="font-size:12px;color:var(--text-muted);">78%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill yellow" style="width:78%"></div></div></div>
+              <div style="padding:10px;background:var(--gray-50);border-radius:8px;border:1px solid var(--border);display:flex;justify-content:space-between;"><span style="font-size:13px;font-weight:700;">Promedio PHVA</span><strong style="color:#16a34a;">87%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ USUARIOS ══ -->
+      <div id="view-usuarios" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Usuarios & Roles</h1><p>Usuarios y permisos del módulo SESATR</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-usuario')">+ Nuevo Usuario</button></div></div>
+        <div class="card"><div class="table-wrap" style="border:none;">
+          <table><thead><tr><th>Usuario</th><th>Cédula</th><th>Rol</th><th>Último Acceso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td><span class="badge blue">ADMIN</span></td><td class="td-muted">Hoy, 09:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#dc2626;">JM</div><strong>Jonathan Márquez</strong></div></td><td class="td-muted">10345678</td><td><span class="badge red">AUDITOR SST</span></td><td class="td-muted">Hoy, 08:45</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#7c3aed;">LF</div><strong>Lorena Fuentes</strong></div></td><td class="td-muted">11210987</td><td><span class="badge purple">MÉDICA LABORAL</span></td><td class="td-muted">Ayer, 16:00</td><td><span class="badge green">ACTIVO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-nuevo-incidente" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Reportar Evento</div><div class="modal-subtitle">Incidente, accidente o condición insegura</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-incidente')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Tipo de Evento <span>*</span></label><select class="form-select"><option>Accidente de Trabajo</option><option>Incidente</option><option>Condición Insegura</option><option>Acto Inseguro</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha y Hora <span>*</span></label><input class="form-input" type="datetime-local"/></div>
+      <div class="form-group"><label class="form-label">Empleado Involucrado</label><select class="form-select"><option>M. Vega</option><option>R. Pardo</option><option>J. Márquez</option><option>Anónimo</option></select></div>
+      <div class="form-group"><label class="form-label">Área / Lugar <span>*</span></label><select class="form-select"><option>Bodega</option><option>Oficinas</option><option>Pasillo</option><option>Sala servidores</option><option>Cocina</option><option>Parqueadero</option></select></div>
+      <div class="form-group"><label class="form-label">Severidad <span>*</span></label><select class="form-select"><option>Muy Leve</option><option>Leve</option><option>Moderada</option><option>Grave</option><option>Muy Grave</option></select></div>
+      <div class="form-group"><label class="form-label">¿Hubo lesión?</label><select class="form-select"><option>No</option><option>Sí — Leve</option><option>Sí — Moderada</option><option>Sí — Grave</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Descripción del Evento <span>*</span></label><textarea class="form-textarea" placeholder="Describa qué ocurrió, cómo y en qué circunstancias..."></textarea></div>
+      <div class="form-group form-full"><label class="form-label">Causa Inmediata</label><textarea class="form-textarea" placeholder="Causa directa del evento..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-incidente')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Evento reportado correctamente','success');closeAppModal('modal-nuevo-incidente')">Reportar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-incidente" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">EVT-001 — Caída leve en bodega</div><div class="modal-subtitle">Accidente · 20/02/2026 · M. Vega</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-incidente')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Área</label><input class="form-input" value="Bodega — Pasillo principal" readonly/></div>
+      <div class="form-group"><label class="form-label">Severidad</label><input class="form-input" value="Leve" readonly/></div>
+      <div class="form-group"><label class="form-label">Días Perdidos</label><input class="form-input" value="0 días" readonly/></div>
+      <div class="form-group"><label class="form-label">Estado Investigación</label><input class="form-input" value="En curso" readonly/></div>
+    </div>
+    <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:8px;">Plan de Acción</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;"><span>Señalizar piso mojado con cono</span><span class="badge green">CERRADO</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;"><span>Instalar antideslizante en pasillo</span><span class="badge orange">EN CURSO</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;"><span>Capacitar bodegueros en orden y aseo</span><span class="badge blue">PENDIENTE</span></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-incidente')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Investigación actualizada','success')">Actualizar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-riesgo" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Riesgo</div><div class="modal-subtitle">Registrar en la Matriz de Riesgos</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-riesgo')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Peligro / Fuente <span>*</span></label><input class="form-input" type="text" placeholder="Describir el peligro identificado"/></div>
+      <div class="form-group"><label class="form-label">Área / Proceso <span>*</span></label><select class="form-select"><option>Bodega</option><option>Oficinas</option><option>Sala servidores</option><option>General</option></select></div>
+      <div class="form-group"><label class="form-label">Tipo de Riesgo</label><select class="form-select"><option>Físico</option><option>Químico</option><option>Biológico</option><option>Ergonómico</option><option>Psicosocial</option><option>Locativo</option><option>Eléctrico</option><option>Mecánico</option></select></div>
+      <div class="form-group"><label class="form-label">Probabilidad <span>*</span></label><select class="form-select"><option>Improbable</option><option>Posible</option><option>Probable</option><option>Muy probable</option></select></div>
+      <div class="form-group"><label class="form-label">Impacto <span>*</span></label><select class="form-select"><option>Muy leve</option><option>Leve</option><option>Moderado</option><option>Grave</option><option>Muy grave</option></select></div>
+      <div class="form-group"><label class="form-label">Personas Expuestas</label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group form-full"><label class="form-label">Medidas de Control Existentes</label><textarea class="form-textarea" placeholder="Controles actuales implementados..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-riesgo')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Riesgo registrado','success');closeAppModal('modal-nuevo-riesgo')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-inspeccion" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Inspección</div><div class="modal-subtitle">Programar inspección de seguridad</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-inspeccion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Tipo de Inspección <span>*</span></label><select class="form-select"><option>Extintores y señalización</option><option>Botiquines y primeros auxilios</option><option>Condiciones locativas</option><option>Ergonomía puestos de trabajo</option><option>Orden y aseo</option><option>Equipos eléctricos</option></select></div>
+      <div class="form-group"><label class="form-label">Área <span>*</span></label><select class="form-select"><option>General</option><option>Bodega</option><option>Oficinas</option><option>Sala servidores</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Programada <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Responsable</label><select class="form-select"><option>Jonathan Márquez</option><option>Lorena Fuentes</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-inspeccion')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Inspección programada','success');closeAppModal('modal-nueva-inspeccion')">Programar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-inspeccion" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Inspección — Condiciones de Bodega</div><div class="modal-subtitle">21/02/2026 · J. Márquez · 4 hallazgos</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-inspeccion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px;background:#fef2f2;border-radius:10px;border:1.5px solid #fca5a5;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;color:#991b1b;">Piso sin antideslizante en zona húmeda</div><div style="font-size:11px;color:var(--text-muted);">Responsable: Mant. · Fecha límite: 07/03/2026</div></div><span class="badge orange">ABIERTO</span></div>
+      <div style="padding:12px;background:#fef2f2;border-radius:10px;border:1.5px solid #fca5a5;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;color:#991b1b;">Señalización de ruta de evacuación borrosa</div><div style="font-size:11px;color:var(--text-muted);">Responsable: Mant. · Fecha límite: 05/03/2026</div></div><span class="badge orange">ABIERTO</span></div>
+      <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Cajas mal apiladas (>1.5m)</div><div style="font-size:11px;color:var(--text-muted);">Responsable: M. Vega · Cerrado 23/02</div></div><span class="badge green">CERRADO</span></div>
+      <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Extintor vencido (zona carga)</div><div style="font-size:11px;color:var(--text-muted);">Responsable: Compras · Cerrado 25/02</div></div><span class="badge green">CERRADO</span></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-inspeccion')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Informe descargado','info')">Descargar</button></div>
+  </div>
+</div>
+
+<div id="modal-entregar-epp" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Registrar Entrega EPP</div><div class="modal-subtitle">Dotación y elementos de protección</div></div><button class="modal-close" onclick="closeAppModal('modal-entregar-epp')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Empleado <span>*</span></label><select class="form-select"><option>M. Vega</option><option>R. Pardo</option><option>J. Márquez</option><option>L. Fuentes</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Entrega <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group form-full" style="display:flex;flex-direction:column;gap:8px;"><label class="form-label">Elementos Entregados <span>*</span></label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Casco de seguridad</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Guantes de trabajo</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Gafas de seguridad</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Calzado de seguridad</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Chaleco reflectivo</label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;"><input type="checkbox" style="width:16px;height:16px;"/> Tapabocas N95</label>
+      </div>
+      <div class="form-group form-full"><label class="form-label">Observaciones</label><textarea class="form-textarea" placeholder="Talla, estado, reposición por desgaste..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-entregar-epp')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Entrega registrada y firmada','success');closeAppModal('modal-entregar-epp')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-capacitacion" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Capacitación SST</div><div class="modal-subtitle">Programar formación de seguridad</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-capacitacion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Tema <span>*</span></label><input class="form-input" type="text" placeholder="Tema de la capacitación SST"/></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Obligatoria</option><option>Inductiva</option><option>Refuerzo</option><option>Especializada</option></select></div>
+      <div class="form-group"><label class="form-label">Modalidad</label><select class="form-select"><option>Presencial</option><option>Virtual</option></select></div>
+      <div class="form-group"><label class="form-label">Duración (horas) <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Fecha <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Instructor</label><input class="form-input" type="text" placeholder="Nombre del instructor"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-capacitacion')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Capacitación programada','success');closeAppModal('modal-nueva-capacitacion')">Programar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-usuario" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Usuario</div><div class="modal-subtitle">Registrar usuario en SESATR</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-usuario')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000"/></div>
+      <div class="form-group"><label class="form-label">Rol <span>*</span></label><select class="form-select"><option>ADMIN</option><option>AUDITOR SST</option><option>MÉDICO LABORAL</option><option>BRIGADISTA</option><option>REPORTADOR</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="usuario@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Área</label><input class="form-input" value="SESATR" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-usuario')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Usuario registrado','success');closeAppModal('modal-nuevo-usuario')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/sst.js"></script>
+</body>
+</html>

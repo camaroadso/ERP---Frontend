@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil — ERP</title>
+  <link rel="stylesheet" href="../css/documental.css"/>
+  <link rel="stylesheet" href="../css/perfil.css"/>
+  <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="logo-text">
+          <div class="l1">ERP</div>
+          <div class="l2">Sistema</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Cuenta</div>
+          <button class="nav-item active" data-nav="general" onclick="switchTab('general')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            General
+          </button>
+          <button class="nav-item" data-nav="contacto" onclick="switchTab('contacto')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.36 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Contacto
+          </button>
+          <button class="nav-item" data-nav="apariencia" onclick="switchTab('apariencia')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            Apariencia
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Sistema</div>
+          <button class="nav-item" data-nav="permisos" onclick="switchTab('permisos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Permisos & Módulos
+          </button>
+          <button class="nav-item" data-nav="notificaciones" onclick="switchTab('notificaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notificaciones
+            <span class="nav-badge">3</span>
+          </button>
+          <button class="nav-item" data-nav="seguridad" onclick="switchTab('seguridad')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Seguridad
+          </button>
+          <button class="nav-item" data-nav="actividad" onclick="switchTab('actividad')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Actividad
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="window.location.href='../src/modulos.html'">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main" style="display:flex;flex-direction:column;overflow:hidden;">
+    <header class="topbar">
+      <div>
+        <div class="page-title">Mi Perfil</div>
+        <div class="page-subtitle">Gestiona tu información personal y preferencias del sistema</div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name" id="topbar-name">Celso Martínez</div><div class="user-chip-role" id="topbar-role">Administrador</div></div>
+          <div class="avatar" id="topbar-avatar" style="background:var(--blue-600);">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scroll container -->
+    <div class="viewport" style="overflow-y:auto;padding:0;display:flex;flex-direction:column;">
+
+      <!-- ══ HERO CARD ══ -->
+      <div style="margin:24px 24px 0;background:var(--card);border-radius:20px;border:1px solid var(--border);overflow:hidden;flex-shrink:0;">
+
+        <!-- Cover -->
+        <div class="profile-cover" id="profile-cover-wrap">
+          <canvas class="cover-canvas" id="cover-canvas" width="1200" height="200"></canvas>
+          <div class="cover-overlay"></div>
+          <button class="cover-edit-btn" onclick="openAppModal('modal-cover')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Editar portada
+          </button>
+        </div>
+
+        <!-- Avatar + nombre -->
+        <div>
+          <div style="display:flex;align-items:flex-start;gap:0;">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" id="profile-avatar-el">CM</div>
+              <label class="avatar-upload-btn" title="Cambiar foto" style="cursor:pointer;">
+                <input type="file" accept="image/*" style="display:none;" id="avatar-file-input" onchange="handleAvatarUpload(event)"/>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </label>
+            </div>
+          </div>
+
+          <div class="profile-header-row">
+            <div class="profile-header-left">
+              <div class="profile-name" id="display-name">Celso Martínez</div>
+              <div class="profile-role-row">
+                <div class="profile-status-dot"></div>
+                <span class="profile-role" id="display-role">Administrador General · ERP</span>
+                <span class="badge blue" id="display-badge">ADMIN</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;gap:12px;margin-top:4px;">
+                <span style="display:flex;align-items:center;gap:4px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="display-ubicacion">Bogotá, Colombia</span></span>
+                <span style="display:flex;align-items:center;gap:4px;"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span id="display-fecha">Miembro desde Enero 2023</span></span>
+              </div>
+            </div>
+            <div class="profile-header-actions">
+              <button class="btn btn-secondary btn-sm" onclick="copyProfileLink()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                Compartir
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="switchTab('general');markDirty()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Editar Perfil
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile tabs -->
+        <div class="profile-tabs" id="profile-tabs">
+          <button class="profile-tab active" data-tab="general" onclick="switchTab('general')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            General
+          </button>
+          <button class="profile-tab" data-tab="contacto" onclick="switchTab('contacto')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07"/></svg>
+            Contacto
+          </button>
+          <button class="profile-tab" data-tab="apariencia" onclick="switchTab('apariencia')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+            Apariencia
+          </button>
+          <button class="profile-tab" data-tab="permisos" onclick="switchTab('permisos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Permisos
+          </button>
+          <button class="profile-tab" data-tab="notificaciones" onclick="switchTab('notificaciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Notificaciones
+          </button>
+          <button class="profile-tab" data-tab="seguridad" onclick="switchTab('seguridad')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Seguridad
+          </button>
+          <button class="profile-tab" data-tab="actividad" onclick="switchTab('actividad')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Actividad
+          </button>
+        </div>
+
+        <!-- ══ PANEL: GENERAL ══ -->
+        <div class="profile-panel active" id="panel-general">
+
+          <!-- Stats rápidas -->
+          <div class="profile-stats-row">
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">9</div>
+              <div class="profile-stat-label">Módulos activos</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">2.4k</div>
+              <div class="profile-stat-label">Acciones este mes</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">3</div>
+              <div class="profile-stat-label">Sesiones activas</div>
+            </div>
+            <div class="profile-stat-item">
+              <div class="profile-stat-value">98%</div>
+              <div class="profile-stat-label">Disponibilidad</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <!-- Columna izq -->
+            <div>
+              <div class="info-section-title">Información Personal</div>
+              <div class="info-grid" style="margin-bottom:16px;">
+                <div class="editable-field">
+                  <label class="info-label">Nombre(s) *</label>
+                  <input class="editable-input" id="f-nombre" value="Celso" oninput="liveUpdate()" placeholder="Nombre(s)"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Apellido(s) *</label>
+                  <input class="editable-input" id="f-apellido" value="Martínez" oninput="liveUpdate()" placeholder="Apellido(s)"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Cédula / ID</label>
+                  <input class="editable-input" id="f-cedula" value="10234567" oninput="markDirty()" placeholder="Número de identidad"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Fecha de Nacimiento</label>
+                  <input class="editable-input" id="f-nacimiento" type="date" value="1988-04-15" oninput="markDirty()"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Cargo *</label>
+                  <input class="editable-input" id="f-cargo" value="Administrador General" oninput="liveUpdate()" placeholder="Cargo o posición"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Departamento</label>
+                  <select class="editable-select" id="f-dpto" onchange="markDirty()">
+                    <option selected>Dirección General</option>
+                    <option>Tecnología</option>
+                    <option>Finanzas</option>
+                    <option>Operaciones</option>
+                    <option>Recursos Humanos</option>
+                  </select>
+                </div>
+                <div class="editable-field" style="grid-column:1/-1;">
+                  <label class="info-label">Ubicación</label>
+                  <input class="editable-input" id="f-ubicacion" value="Bogotá, Colombia" oninput="liveUpdate()" placeholder="Ciudad, País"/>
+                </div>
+              </div>
+
+              <div class="info-section-title">Biografía</div>
+              <div class="editable-field">
+                <textarea class="editable-textarea" id="f-bio" oninput="markDirty()" placeholder="Cuéntanos sobre ti, tu rol y experiencia...">Administrador del sistema ERP con más de 5 años de experiencia en gestión empresarial. Responsable de la supervisión y control de todos los módulos del sistema, garantizando la integridad y calidad de la información corporativa.</textarea>
+              </div>
+            </div>
+
+            <!-- Columna der -->
+            <div>
+              <div class="info-section-title">Color de Acento</div>
+              <div class="color-picker-row" style="margin-bottom:20px;">
+                <div class="color-bubble selected" style="background:#2563eb;" onclick="selectAccent(this,'#2563eb')" title="Azul"></div>
+                <div class="color-bubble" style="background:#16a34a;" onclick="selectAccent(this,'#16a34a')" title="Verde"></div>
+                <div class="color-bubble" style="background:#dc2626;" onclick="selectAccent(this,'#dc2626')" title="Rojo"></div>
+                <div class="color-bubble" style="background:#7c3aed;" onclick="selectAccent(this,'#7c3aed')" title="Púrpura"></div>
+                <div class="color-bubble" style="background:#0891b2;" onclick="selectAccent(this,'#0891b2')" title="Cian"></div>
+                <div class="color-bubble" style="background:#0f766e;" onclick="selectAccent(this,'#0f766e')" title="Teal"></div>
+                <div class="color-bubble" style="background:#e11d48;" onclick="selectAccent(this,'#e11d48')" title="Rosa"></div>
+                <div class="color-bubble" style="background:#f97316;" onclick="selectAccent(this,'#f97316')" title="Naranja"></div>
+                <div class="color-bubble" style="background:#0f172a;" onclick="selectAccent(this,'#0f172a')" title="Oscuro"></div>
+                <label style="cursor:pointer;" title="Color personalizado">
+                  <div style="width:26px;height:26px;border-radius:50%;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;transition:border-color .15s;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </div>
+                  <input type="color" id="custom-color" style="display:none;" oninput="customAccent(this.value)" value="#2563eb"/>
+                </label>
+              </div>
+
+              <div class="info-section-title">Habilidades & Especialidades</div>
+              <div class="skill-tags" id="skill-tags">
+                <div class="skill-tag">ERP <button class="skill-tag-remove" onclick="removeSkill(this)"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                <div class="skill-tag">Gestión Documental <button class="skill-tag-remove" onclick="removeSkill(this)"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                <div class="skill-tag">Finanzas <button class="skill-tag-remove" onclick="removeSkill(this)"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                <div class="skill-tag">Tesorería <button class="skill-tag-remove" onclick="removeSkill(this)"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                <div class="skill-tag">Recursos Humanos <button class="skill-tag-remove" onclick="removeSkill(this)"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+              </div>
+              <div class="skill-add-row">
+                <input class="editable-input" id="skill-input" placeholder="Nueva habilidad..." onkeydown="if(event.key==='Enter')addSkill()" style="flex:1;"/>
+                <button class="btn btn-secondary btn-sm" onclick="addSkill()">Agregar</button>
+              </div>
+
+              <div class="info-section-title" style="margin-top:20px;">Redes & Links</div>
+              <div class="social-links">
+                <div class="social-link-item">
+                  <div class="social-icon" style="background:#0077b5;"><span style="color:white;font-weight:900;font-size:11px;">in</span></div>
+                  <input class="social-link-input" id="s-linkedin" placeholder="linkedin.com/in/usuario" value="linkedin.com/in/celso-martinez" oninput="markDirty()"/>
+                </div>
+                <div class="social-link-item">
+                  <div class="social-icon" style="background:#1d9bf0;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+                  <input class="social-link-input" id="s-twitter" placeholder="@usuario" value="@celso_erp" oninput="markDirty()"/>
+                </div>
+                <div class="social-link-item">
+                  <div class="social-icon" style="background:#24292e;"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+                  <input class="social-link-input" id="s-github" placeholder="github.com/usuario" oninput="markDirty()"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: CONTACTO ══ -->
+        <div class="profile-panel" id="panel-contacto">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="info-section-title">Información de Contacto</div>
+              <div class="info-grid" style="grid-template-columns:1fr;">
+                <div class="editable-field">
+                  <label class="info-label">Email Principal *</label>
+                  <input class="editable-input" id="f-email" type="email" value="celso.martinez@empresa.com" oninput="markDirty()" placeholder="correo@empresa.com"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Email Secundario</label>
+                  <input class="editable-input" id="f-email2" type="email" value="" oninput="markDirty()" placeholder="correo.alternativo@gmail.com"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Teléfono Celular</label>
+                  <input class="editable-input" id="f-celular" value="+57 300 000 0000" oninput="markDirty()" placeholder="+57 300 000 0000"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Teléfono Fijo / Ext.</label>
+                  <input class="editable-input" id="f-fijo" value="(601) 234-5678 Ext. 201" oninput="markDirty()" placeholder="(601) 000-0000"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">WhatsApp</label>
+                  <input class="editable-input" id="f-whatsapp" value="+57 300 000 0000" oninput="markDirty()" placeholder="+57 300 000 0000"/>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="info-section-title">Dirección</div>
+              <div class="info-grid" style="grid-template-columns:1fr;">
+                <div class="editable-field">
+                  <label class="info-label">País</label>
+                  <select class="editable-select" id="f-pais" onchange="markDirty()">
+                    <option selected>Colombia</option>
+                    <option>México</option><option>Argentina</option><option>España</option><option>Otro</option>
+                  </select>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Ciudad / Municipio</label>
+                  <input class="editable-input" id="f-ciudad" value="Bogotá D.C." oninput="markDirty()"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Dirección</label>
+                  <input class="editable-input" id="f-direccion" value="Cra. 15 #93-75, Ofic. 402" oninput="markDirty()"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Código Postal</label>
+                  <input class="editable-input" id="f-cp" value="110221" oninput="markDirty()"/>
+                </div>
+              </div>
+              <div class="info-section-title">Contacto de Emergencia</div>
+              <div class="info-grid" style="grid-template-columns:1fr;">
+                <div class="editable-field">
+                  <label class="info-label">Nombre</label>
+                  <input class="editable-input" id="f-emerg-nombre" value="Ana Lucía Martínez" oninput="markDirty()"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Parentesco</label>
+                  <input class="editable-input" id="f-emerg-rel" value="Esposa" oninput="markDirty()"/>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Teléfono</label>
+                  <input class="editable-input" id="f-emerg-tel" value="+57 312 000 0000" oninput="markDirty()"/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: APARIENCIA ══ -->
+        <div class="profile-panel" id="panel-apariencia">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="info-section-title">Portada del Perfil</div>
+              <div class="cover-palette" style="margin-bottom:20px;" id="cover-palette">
+                <div class="cover-swatch selected" data-style="gradient1" style="background:linear-gradient(135deg,#2563eb,#7c3aed);" onclick="selectCover(this,'gradient1')"></div>
+                <div class="cover-swatch" data-style="gradient2" style="background:linear-gradient(135deg,#16a34a,#0891b2);" onclick="selectCover(this,'gradient2')"></div>
+                <div class="cover-swatch" data-style="gradient3" style="background:linear-gradient(135deg,#dc2626,#e11d48);" onclick="selectCover(this,'gradient3')"></div>
+                <div class="cover-swatch" data-style="gradient4" style="background:linear-gradient(135deg,#f97316,#eab308);" onclick="selectCover(this,'gradient4')"></div>
+                <div class="cover-swatch" data-style="gradient5" style="background:linear-gradient(135deg,#0f766e,#0891b2);" onclick="selectCover(this,'gradient5')"></div>
+                <div class="cover-swatch" data-style="gradient6" style="background:linear-gradient(135deg,#0f172a,#1e293b);" onclick="selectCover(this,'gradient6')"></div>
+                <div class="cover-swatch" data-style="mesh1" style="background:linear-gradient(135deg,#a855f7 0%,#ec4899 50%,#f97316 100%);" onclick="selectCover(this,'mesh1')"></div>
+                <div class="cover-swatch" data-style="mesh2" style="background:linear-gradient(135deg,#06b6d4 0%,#3b82f6 50%,#8b5cf6 100%);" onclick="selectCover(this,'mesh2')"></div>
+                <div class="cover-swatch" data-style="geo" style="background:#0f172a;" onclick="selectCover(this,'geo')"></div>
+                <div class="cover-swatch" data-style="wave" style="background:linear-gradient(135deg,#1e3a5f,#2563eb);" onclick="selectCover(this,'wave')"></div>
+              </div>
+
+              <div class="info-section-title">Modo de Visualización</div>
+              <div class="notif-group">
+                <div class="notif-row">
+                  <div class="notif-row-left">
+                    <div class="notif-row-title">Modo Oscuro</div>
+                    <div class="notif-row-sub">Activa el tema oscuro del sistema</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="toggle-dark-mode" onchange="toggleDark()"/>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="notif-row">
+                  <div class="notif-row-left">
+                    <div class="notif-row-title">Sidebar compacto</div>
+                    <div class="notif-row-sub">Reduce el ancho del menú lateral</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" onchange="markDirty();showToast('Preferencia guardada','success')"/>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <div class="notif-row">
+                  <div class="notif-row-left">
+                    <div class="notif-row-title">Animaciones reducidas</div>
+                    <div class="notif-row-sub">Para mayor rendimiento o comodidad visual</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" onchange="markDirty();showToast('Preferencia guardada','success')"/>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="info-section-title">Idioma & Región</div>
+              <div class="info-grid" style="grid-template-columns:1fr;margin-bottom:20px;">
+                <div class="editable-field">
+                  <label class="info-label">Idioma</label>
+                  <select class="editable-select" onchange="markDirty()">
+                    <option selected>Español (Colombia)</option>
+                    <option>Español (México)</option>
+                    <option>English (US)</option>
+                    <option>Português (BR)</option>
+                  </select>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Zona Horaria</label>
+                  <select class="editable-select" onchange="markDirty()">
+                    <option selected>América/Bogotá (UTC-5)</option>
+                    <option>América/Mexico_City (UTC-6)</option>
+                    <option>América/Buenos_Aires (UTC-3)</option>
+                    <option>Europe/Madrid (UTC+1)</option>
+                  </select>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Formato de Fecha</label>
+                  <select class="editable-select" onchange="markDirty()">
+                    <option selected>DD/MM/AAAA</option>
+                    <option>MM/DD/AAAA</option>
+                    <option>AAAA-MM-DD</option>
+                  </select>
+                </div>
+                <div class="editable-field">
+                  <label class="info-label">Moneda Predeterminada</label>
+                  <select class="editable-select" onchange="markDirty()">
+                    <option selected>COP — Peso Colombiano</option>
+                    <option>USD — Dólar</option>
+                    <option>EUR — Euro</option>
+                    <option>MXN — Peso Mexicano</option>
+                  </select>
+                </div>
+              </div>
+              <div class="info-section-title">Densidad de Información</div>
+              <div style="display:flex;gap:10px;">
+                <button class="btn btn-secondary btn-sm density-btn active-density" onclick="setDensity(this,'compacta')" style="flex:1;">Compacta</button>
+                <button class="btn btn-secondary btn-sm density-btn" onclick="setDensity(this,'normal')" style="flex:1;">Normal</button>
+                <button class="btn btn-secondary btn-sm density-btn" onclick="setDensity(this,'amplia')" style="flex:1;">Amplia</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: PERMISOS ══ -->
+        <div class="profile-panel" id="panel-permisos">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <div>
+              <div style="font-size:14px;font-weight:800;color:var(--text);">Acceso a Módulos</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:3px;">Permisos asignados según tu rol: Administrador General</div>
+            </div>
+            <span class="badge blue">ADMIN — Acceso total</span>
+          </div>
+          <div class="module-perms-grid" id="module-perms-grid">
+            <!-- generado por JS -->
+          </div>
+        </div>
+
+        <!-- ══ PANEL: NOTIFICACIONES ══ -->
+        <div class="profile-panel" id="panel-notificaciones">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="info-section-title">Canales</div>
+              <div class="notif-group">
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">Notificaciones en App</div><div class="notif-row-sub">Alertas dentro del sistema ERP</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">Correo Electrónico</div><div class="notif-row-sub">Resumen diario y alertas críticas</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">WhatsApp</div><div class="notif-row-sub">Solo alertas urgentes y aprobaciones</div></div><label class="toggle-switch"><input type="checkbox" onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">Push Móvil</div><div class="notif-row-sub">Notificaciones en la app móvil</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+              </div>
+            </div>
+            <div>
+              <div class="info-section-title">Por Módulo</div>
+              <div class="notif-group">
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">FACCAR — Facturas vencidas</div><div class="notif-row-sub">Cuando una factura supera su fecha de pago</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">COMPRO — Aprobaciones</div><div class="notif-row-sub">Solicitudes de compra pendientes de aprobación</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">SESATR — Incidentes</div><div class="notif-row-sub">Nuevos eventos de seguridad reportados</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">GEHNOM — Nómina</div><div class="notif-row-sub">Alertas de cierre y dispersión de nómina</div></div><label class="toggle-switch"><input type="checkbox" onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+                <div class="notif-row"><div class="notif-row-left"><div class="notif-row-title">FINANZ — Obligaciones tributarias</div><div class="notif-row-sub">Recordatorios de vencimientos fiscales</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="markDirty()"/><span class="toggle-slider"></span></label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: SEGURIDAD ══ -->
+        <div class="profile-panel" id="panel-seguridad">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="info-section-title">Contraseña</div>
+              <div class="security-item">
+                <div class="security-item-left">
+                  <div class="security-item-title">Contraseña</div>
+                  <div class="security-item-desc">Última modificación: hace 45 días</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-cambiar-pass')">Cambiar</button>
+              </div>
+
+              <div class="info-section-title">Autenticación</div>
+              <div class="security-item">
+                <div class="security-item-left">
+                  <div class="security-item-title">Autenticación de 2 Factores</div>
+                  <div class="security-item-desc" id="mfa-status">No configurada — Recomendado</div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="mfa-btn" onclick="toggleMFA()">Activar 2FA</button>
+              </div>
+              <div class="security-item">
+                <div class="security-item-left">
+                  <div class="security-item-title">Cierre de sesión automático</div>
+                  <div class="security-item-desc">Después de inactividad</div>
+                </div>
+                <select class="editable-select" style="width:auto;min-width:120px;" onchange="markDirty()">
+                  <option>15 minutos</option>
+                  <option selected>30 minutos</option>
+                  <option>1 hora</option>
+                  <option>4 horas</option>
+                  <option>Nunca</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <div class="info-section-title">Sesiones Activas</div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+                <div class="security-item" style="margin-bottom:0;">
+                  <div class="security-item-left">
+                    <div class="security-item-title" style="display:flex;align-items:center;gap:8px;">
+                      <span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+                      Chrome — Windows 11
+                    </div>
+                    <div class="security-item-desc">Bogotá · Esta sesión · Ahora</div>
+                  </div>
+                  <span class="badge green">ACTUAL</span>
+                </div>
+                <div class="security-item" style="margin-bottom:0;">
+                  <div class="security-item-left">
+                    <div class="security-item-title">Safari — iPhone</div>
+                    <div class="security-item-desc">Bogotá · Hace 2 horas</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="showToast('Sesión cerrada','success')">Cerrar</button>
+                </div>
+                <div class="security-item" style="margin-bottom:0;">
+                  <div class="security-item-left">
+                    <div class="security-item-title">Firefox — MacOS</div>
+                    <div class="security-item-desc">Medellín · Hace 1 día</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="showToast('Sesión cerrada','success')">Cerrar</button>
+                </div>
+              </div>
+              <button class="btn btn-danger btn-sm" style="width:100%;" onclick="showToast('Todas las sesiones cerradas','success')">Cerrar todas las otras sesiones</button>
+
+              <div class="info-section-title" style="margin-top:20px;">Zona de Peligro</div>
+              <div class="security-item" style="border-color:#fecaca;background:#fef2f2;">
+                <div class="security-item-left">
+                  <div class="security-item-title" style="color:#dc2626;">Desactivar cuenta</div>
+                  <div class="security-item-desc">Suspende temporalmente el acceso</div>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="showToast('Acción no permitida para admin','error')">Desactivar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PANEL: ACTIVIDAD ══ -->
+        <div class="profile-panel" id="panel-actividad">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="info-section-title">Actividad Reciente</div>
+              <div class="activity-feed" id="activity-feed">
+                <!-- generado por JS -->
+              </div>
+            </div>
+            <div>
+              <div class="info-section-title">Uso por Módulo (mes actual)</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>FINANZ</span><span style="color:var(--text-muted);">480 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:100%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>FACCAR</span><span style="color:var(--text-muted);">360 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:75%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>GEHNOM</span><span style="color:var(--text-muted);">280 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:58%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>COMPRO</span><span style="color:var(--text-muted);">240 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:50%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>TESCXP</span><span style="color:var(--text-muted);">180 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:38%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>MARCOM</span><span style="color:var(--text-muted);">120 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:25%"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;font-size:12px;"><span>Otros</span><span style="color:var(--text-muted);">740 acciones</span></div><div class="progress-bar"><div class="progress-fill blue" style="width:90%"></div></div></div>
+              </div>
+              <div class="info-section-title" style="margin-top:20px;">Resumen del Período</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="profile-stat-item"><div class="profile-stat-value">48</div><div class="profile-stat-label">Días activos</div></div>
+                <div class="profile-stat-item"><div class="profile-stat-value">8.2h</div><div class="profile-stat-label">Promedio diario</div></div>
+                <div class="profile-stat-item"><div class="profile-stat-value">14</div><div class="profile-stat-label">Doc. aprobados</div></div>
+                <div class="profile-stat-item"><div class="profile-stat-value">0</div><div class="profile-stat-label">Incidentes</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ SAVE BAR ══ -->
+        <div class="save-bar" id="save-bar">
+          <div class="save-bar-msg">
+            <div class="unsaved-dot"></div>
+            Tienes cambios sin guardar
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="discardChanges()">Descartar</button>
+            <button class="btn btn-primary btn-sm" onclick="saveProfile()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:24px;flex-shrink:0;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-cover" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="modal-title">Editar Portada</div><div class="modal-subtitle">Elige un estilo para tu portada de perfil</div></div>
+      <button class="modal-close" onclick="closeAppModal('modal-cover')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="cover-palette" id="modal-cover-palette" style="gap:10px;">
+      <div class="cover-swatch selected" data-style="gradient1" style="width:56px;height:40px;background:linear-gradient(135deg,#2563eb,#7c3aed);" onclick="selectCoverFromModal(this,'gradient1')"></div>
+      <div class="cover-swatch" data-style="gradient2" style="width:56px;height:40px;background:linear-gradient(135deg,#16a34a,#0891b2);" onclick="selectCoverFromModal(this,'gradient2')"></div>
+      <div class="cover-swatch" data-style="gradient3" style="width:56px;height:40px;background:linear-gradient(135deg,#dc2626,#e11d48);" onclick="selectCoverFromModal(this,'gradient3')"></div>
+      <div class="cover-swatch" data-style="gradient4" style="width:56px;height:40px;background:linear-gradient(135deg,#f97316,#eab308);" onclick="selectCoverFromModal(this,'gradient4')"></div>
+      <div class="cover-swatch" data-style="gradient5" style="width:56px;height:40px;background:linear-gradient(135deg,#0f766e,#0891b2);" onclick="selectCoverFromModal(this,'gradient5')"></div>
+      <div class="cover-swatch" data-style="gradient6" style="width:56px;height:40px;background:linear-gradient(135deg,#0f172a,#1e293b);" onclick="selectCoverFromModal(this,'gradient6')"></div>
+      <div class="cover-swatch" data-style="mesh1" style="width:56px;height:40px;background:linear-gradient(135deg,#a855f7 0%,#ec4899 50%,#f97316 100%);" onclick="selectCoverFromModal(this,'mesh1')"></div>
+      <div class="cover-swatch" data-style="mesh2" style="width:56px;height:40px;background:linear-gradient(135deg,#06b6d4 0%,#3b82f6 50%,#8b5cf6 100%);" onclick="selectCoverFromModal(this,'mesh2')"></div>
+      <div class="cover-swatch" data-style="geo" style="width:56px;height:40px;background:#0f172a;" onclick="selectCoverFromModal(this,'geo')"></div>
+      <div class="cover-swatch" data-style="wave" style="width:56px;height:40px;background:linear-gradient(135deg,#1e3a5f,#2563eb);" onclick="selectCoverFromModal(this,'wave')"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeAppModal('modal-cover')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeAppModal('modal-cover');showToast('Portada actualizada','success')">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cambiar-pass" class="app-modal-overlay">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div><div class="modal-title">Cambiar Contraseña</div><div class="modal-subtitle">Usa mínimo 8 caracteres, mayúsculas y números</div></div>
+      <button class="modal-close" onclick="closeAppModal('modal-cambiar-pass')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="form-group"><label class="form-label">Contraseña Actual *</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+      <div class="form-group"><label class="form-label">Nueva Contraseña *</label><input class="form-input" type="password" placeholder="••••••••" oninput="checkPassStrength(this)"/></div>
+      <div id="pass-strength" style="height:6px;background:var(--gray-100);border-radius:999px;overflow:hidden;"><div id="pass-bar" style="height:100%;border-radius:999px;width:0%;transition:width .3s,background .3s;"></div></div>
+      <div class="form-group"><label class="form-label">Confirmar Nueva Contraseña *</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeAppModal('modal-cambiar-pass')">Cancelar</button>
+      <button class="btn btn-primary" onclick="showToast('Contraseña actualizada','success');closeAppModal('modal-cambiar-pass')">Actualizar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/perfil.js"></script>
+</body>
+</html>

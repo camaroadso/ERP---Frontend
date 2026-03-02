@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COMPRA Y PROVEEDORES</title>
+  <link rel="stylesheet" href="../css/compras.css"/>
+  <script src="../js/oscuro.js" defer ></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#7c3aed;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">COMPRAS</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Compras</div>
+          <button class="nav-item" data-nav="solicitudes" onclick="showView('solicitudes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+            Solicitudes de Compra
+            <span class="nav-badge" style="background:#7c3aed;">6</span>
+          </button>
+          <button class="nav-item" data-nav="ordenes" onclick="showView('ordenes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Órdenes de Compra
+          </button>
+          <button class="nav-item" data-nav="recepciones" onclick="showView('recepciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Recepciones
+            <span class="nav-badge orange">3</span>
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Proveedores</div>
+          <button class="nav-item" data-nav="proveedores" onclick="showView('proveedores')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Proveedores
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Inventario</div>
+          <button class="nav-item" data-nav="inventario" onclick="showView('inventario')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Inventario
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Gestión</div>
+          <button class="nav-item" data-nav="usuarios" onclick="showView('usuarios')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Usuarios & Roles
+          </button>
+          <button class="nav-item" data-nav="reportes" onclick="showView('reportes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reportes
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo compras</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Celso Martínez</div><div class="user-chip-role">Admin</div></div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><span class="stat-trend down">↓ 2</span></div><div class="stat-value">6</div><div class="stat-label">Solicitudes Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/></svg></div><span class="stat-trend up">↑ 4</span></div><div class="stat-value">18</div><div class="stat-label">OC Abiertas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><span class="stat-trend flat">—</span></div><div class="stat-value">3</div><div class="stat-label">Recepciones Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><span class="stat-trend up">↑ 2</span></div><div class="stat-value">34</div><div class="stat-label">Proveedores Activos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stat-trend up">↑ 12%</span></div><div class="stat-value">$342M</div><div class="stat-label">Compras del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg></div><span class="stat-trend down">↓ 5%</span></div><div class="stat-value">12</div><div class="stat-label">Ítems Bajo Mínimo</div></div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Solicitudes Recientes</div><div class="card-subtitle">Requieren aprobación</div></div><button class="btn btn-secondary btn-sm" onclick="showView('solicitudes')">Ver todas</button></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Material de oficina</div><div style="font-size:11px;color:var(--text-muted);">Solicitante: J. Márquez · $1.2M</div></div><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Equipos de cómputo</div><div style="font-size:11px;color:var(--text-muted);">Solicitante: D. López · $28.4M</div></div><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Insumos de limpieza</div><div style="font-size:11px;color:var(--text-muted);">Solicitante: S. Ruiz · $540K</div></div><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Top Proveedores</div><div class="card-subtitle">Por volumen de compra Feb 2026</div></div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Suministros ABC</span><span style="font-size:12px;color:var(--text-muted);">$98M</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill purple" style="width:86%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Tech Solutions</span><span style="font-size:12px;color:var(--text-muted);">$74M</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill purple" style="width:65%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Transportes Rápidos</span><span style="font-size:12px;color:var(--text-muted);">$56M</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill purple" style="width:49%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Impresos del Valle</span><span style="font-size:12px;color:var(--text-muted);">$42M</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill purple" style="width:37%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Papelería Nacional</span><span style="font-size:12px;color:var(--text-muted);">$28M</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill purple" style="width:25%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ítems Bajo Mínimo</div><div class="card-subtitle">Requieren reposición urgente</div></div>
+            <div class="table-wrap" style="border:none;">
+              <table><thead><tr><th>Ítem</th><th>Stock Actual</th><th>Mínimo</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Tóner HP LaserJet</strong></td><td class="td-muted">2</td><td class="td-muted">10</td><td><span class="badge red">CRÍTICO</span></td></tr>
+                <tr><td><strong>Resmas papel A4</strong></td><td class="td-muted">15</td><td class="td-muted">50</td><td><span class="badge orange">BAJO</span></td></tr>
+                <tr><td><strong>Folders archivador</strong></td><td class="td-muted">30</td><td class="td-muted">80</td><td><span class="badge orange">BAJO</span></td></tr>
+                <tr><td><strong>Cable UTP Cat6</strong></td><td class="td-muted">5</td><td class="td-muted">20</td><td><span class="badge red">CRÍTICO</span></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">OC Próximas a Vencer</div><div class="card-subtitle">Sin recepción confirmada</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">OC-2026-0082</div><div style="font-size:11px;color:var(--text-muted);">Suministros ABC · $42M</div></div><span class="badge red">HOY</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:13px;font-weight:700;">OC-2026-0075</div><div style="font-size:11px;color:var(--text-muted);">Tech Solutions · $28M</div></div><span class="badge orange">3 DÍAS</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;"><div><div style="font-size:13px;font-weight:700;">OC-2026-0069</div><div style="font-size:11px;color:var(--text-muted);">Transportes Rápidos · $14M</div></div><span class="badge yellow">7 DÍAS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ SOLICITUDES ══ -->
+      <div id="view-solicitudes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Solicitudes de Compra</h1><p>Requerimientos internos pendientes</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-solicitud')">+ Nueva Solicitud</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">6</div><div class="stat-label">Pendientes Aprobación</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">22</div><div class="stat-label">Aprobadas (mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">14</div><div class="stat-label">En Proceso OC</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">3</div><div class="stat-label">Rechazadas</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas</button><button class="tab-btn" onclick="activateTab(this)">Pendientes (6)</button><button class="tab-btn" onclick="activateTab(this)">Aprobadas (22)</button><button class="tab-btn" onclick="activateTab(this)">Rechazadas (3)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>ID</th><th>Descripción</th><th>Solicitante</th><th>Área</th><th>Valor Est.</th><th>Prioridad</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">SC-001</td><td><strong>Material de oficina</strong></td><td class="td-muted">J. Márquez</td><td><span class="badge red">SESATR</span></td><td class="td-muted">$1.200.000</td><td><span class="badge yellow">MEDIA</span></td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></td></tr>
+            <tr><td class="td-mono">SC-002</td><td><strong>Equipos de cómputo x3</strong></td><td class="td-muted">D. López</td><td><span class="badge cyan">TI</span></td><td class="td-muted">$28.400.000</td><td><span class="badge red">ALTA</span></td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></td></tr>
+            <tr><td class="td-mono">SC-003</td><td><strong>Insumos de limpieza</strong></td><td class="td-muted">S. Ruiz</td><td><span class="badge orange">GEHNOM</span></td><td class="td-muted">$540.000</td><td><span class="badge green">BAJA</span></td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-sm" style="background:#dcfce7;color:#166534;border:none;" onclick="showToast('Aprobada','success')">✓</button><button class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:none;" onclick="showToast('Rechazada','error')">✗</button></div></td></tr>
+            <tr><td class="td-mono">SC-004</td><td><strong>Tóner impresoras x10</strong></td><td class="td-muted">A. González</td><td><span class="badge blue">GEDCAL</span></td><td class="td-muted">$3.800.000</td><td><span class="badge red">ALTA</span></td><td><span class="badge green">APROBADA</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Creando OC...','info')">Crear OC</button></td></tr>
+            <tr><td class="td-mono">SC-005</td><td><strong>Sillas ergonómicas x5</strong></td><td class="td-muted">C. Martínez</td><td><span class="badge orange">GEHNOM</span></td><td class="td-muted">$12.000.000</td><td><span class="badge yellow">MEDIA</span></td><td><span class="badge green">APROBADA</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Creando OC...','info')">Crear OC</button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ ÓRDENES DE COMPRA ══ -->
+      <div id="view-ordenes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Órdenes de Compra</h1><p>Órdenes emitidas a proveedores</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-oc')">+ Nueva OC</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">18</div><div class="stat-label">Abiertas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">5</div><div class="stat-label">En Tránsito</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">38</div><div class="stat-label">Recibidas (mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">$342M</div><div class="stat-label">Total Emitido</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas</button><button class="tab-btn" onclick="activateTab(this)">Abiertas (18)</button><button class="tab-btn" onclick="activateTab(this)">En Tránsito (5)</button><button class="tab-btn" onclick="activateTab(this)">Recibidas (38)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Nº OC</th><th>Proveedor</th><th>Descripción</th><th>Valor</th><th>Emisión</th><th>Entrega Est.</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">OC-2026-0082</td><td><strong>Suministros ABC</strong></td><td class="td-muted">Insumos de oficina</td><td class="td-muted">$42.000.000</td><td class="td-muted">20/02/2026</td><td class="td-muted" style="color:#dc2626;">28/02/2026</td><td><span class="badge red">VENCIDA</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Contactando proveedor...','info')">Seguimiento</button></td></tr>
+            <tr><td class="td-mono">OC-2026-0081</td><td><strong>Tech Solutions</strong></td><td class="td-muted">Equipos cómputo</td><td class="td-muted">$28.400.000</td><td class="td-muted">18/02/2026</td><td class="td-muted">03/03/2026</td><td><span class="badge blue">EN TRÁNSITO</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-recepcion')">Recibir</button></td></tr>
+            <tr><td class="td-mono">OC-2026-0080</td><td><strong>Transportes Rápidos</strong></td><td class="td-muted">Servicios de flete</td><td class="td-muted">$14.000.000</td><td class="td-muted">15/02/2026</td><td class="td-muted">07/03/2026</td><td><span class="badge orange">ABIERTA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">OC-2026-0079</td><td><strong>Papelería Nacional</strong></td><td class="td-muted">Resmas y carpetas</td><td class="td-muted">$3.800.000</td><td class="td-muted">10/02/2026</td><td class="td-muted">25/02/2026</td><td><span class="badge green">RECIBIDA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ PROVEEDORES ══ -->
+      <div id="view-proveedores" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Proveedores</h1><p>Directorio y evaluación de proveedores</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-proveedor')">+ Nuevo Proveedor</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">34</div><div class="stat-label">Activos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"></div></div><div class="stat-value">5</div><div class="stat-label">En Evaluación</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">2</div><div class="stat-label">Inhabilitados</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">4.3</div><div class="stat-label">Calificación Prom.</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos</button><button class="tab-btn" onclick="activateTab(this)">Activos (34)</button><button class="tab-btn" onclick="activateTab(this)">En Evaluación (5)</button><button class="tab-btn" onclick="activateTab(this)">Inhabilitados (2)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>NIT</th><th>Razón Social</th><th>Categoría</th><th>Contacto</th><th>Plazo Pago</th><th>Calificación</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">900.123.456-1</td><td><strong>Suministros ABC S.A.S</strong></td><td><span class="badge purple">INSUMOS</span></td><td class="td-muted">ventas@abc.co</td><td class="td-muted">30 días</td><td><div style="display:flex;align-items:center;gap:4px;"><span style="color:#f59e0b;">★★★★★</span><span class="td-muted">4.8</span></div></td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">800.456.789-2</td><td><strong>Tech Solutions Ltda</strong></td><td><span class="badge cyan">TECNOLOGÍA</span></td><td class="td-muted">soporte@tech.co</td><td class="td-muted">45 días</td><td><div style="display:flex;align-items:center;gap:4px;"><span style="color:#f59e0b;">★★★★☆</span><span class="td-muted">4.2</span></div></td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">700.789.123-3</td><td><strong>Transportes Rápidos S.A.</strong></td><td><span class="badge blue">LOGÍSTICA</span></td><td class="td-muted">ops@rapidos.co</td><td class="td-muted">15 días</td><td><div style="display:flex;align-items:center;gap:4px;"><span style="color:#f59e0b;">★★★★☆</span><span class="td-muted">4.0</span></div></td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">600.321.654-4</td><td><strong>Papelería Nacional E.U.</strong></td><td><span class="badge yellow">PAPELERÍA</span></td><td class="td-muted">pedidos@pn.co</td><td class="td-muted">20 días</td><td><div style="display:flex;align-items:center;gap:4px;"><span style="color:#f59e0b;">★★★☆☆</span><span class="td-muted">3.5</span></div></td><td><span class="badge yellow">EVALUACIÓN</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ RECEPCIONES ══ -->
+      <div id="view-recepciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Recepciones</h1><p>Entradas de mercancía al almacén</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-recepcion')">+ Registrar Recepción</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">38</div><div class="stat-label">Completadas (mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">2</div><div class="stat-label">Con Novedad</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">$298M</div><div class="stat-label">Valor Recibido</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>ID</th><th>OC Asociada</th><th>Proveedor</th><th>Fecha</th><th>Ítems</th><th>Valor</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">REC-055</td><td class="td-mono">OC-2026-0081</td><td><strong>Tech Solutions</strong></td><td class="td-muted">—</td><td class="td-muted">3</td><td class="td-muted">$28.400.000</td><td><span class="badge orange">PENDIENTE</span></td><td><button class="btn btn-primary btn-sm" onclick="showToast('Registrando recepción...','info')">Recibir</button></td></tr>
+            <tr><td class="td-mono">REC-054</td><td class="td-mono">OC-2026-0079</td><td><strong>Papelería Nacional</strong></td><td class="td-muted">25/02/2026</td><td class="td-muted">8</td><td class="td-muted">$3.800.000</td><td><span class="badge green">COMPLETA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">REC-053</td><td class="td-mono">OC-2026-0078</td><td><strong>Suministros ABC</strong></td><td class="td-muted">22/02/2026</td><td class="td-muted">12</td><td class="td-muted">$36.000.000</td><td><span class="badge red">CON NOVEDAD</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo novedad...','info')">Ver Novedad</button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ INVENTARIO ══ -->
+      <div id="view-inventario" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Inventario</h1><p>Stock y niveles de existencias</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando inventario...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">248</div><div class="stat-label">Ítems Registrados</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">$480M</div><div class="stat-label">Valor en Inventario</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">12</div><div class="stat-label">Bajo Mínimo</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">4</div><div class="stat-label">Sin Stock</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos (248)</button><button class="tab-btn" onclick="activateTab(this)">Normal (232)</button><button class="tab-btn" onclick="activateTab(this)">Bajo Mínimo (12)</button><button class="tab-btn" onclick="activateTab(this)">Sin Stock (4)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Código</th><th>Descripción</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Máximo</th><th>Valor Unit.</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">INV-0001</td><td><strong>Tóner HP LaserJet 85A</strong></td><td><span class="badge purple">TECNOLOGÍA</span></td><td class="td-muted" style="color:#dc2626;font-weight:700;">2</td><td class="td-muted">10</td><td class="td-muted">50</td><td class="td-muted">$320.000</td><td><span class="badge red">CRÍTICO</span></td></tr>
+            <tr><td class="td-mono">INV-0002</td><td><strong>Resma papel A4 75g</strong></td><td><span class="badge yellow">PAPELERÍA</span></td><td class="td-muted" style="color:#f97316;font-weight:700;">15</td><td class="td-muted">50</td><td class="td-muted">200</td><td class="td-muted">$14.000</td><td><span class="badge orange">BAJO</span></td></tr>
+            <tr><td class="td-mono">INV-0003</td><td><strong>Cable UTP Cat6 (m)</strong></td><td><span class="badge cyan">TECNOLOGÍA</span></td><td class="td-muted" style="color:#dc2626;font-weight:700;">5</td><td class="td-muted">20</td><td class="td-muted">100</td><td class="td-muted">$2.800</td><td><span class="badge red">CRÍTICO</span></td></tr>
+            <tr><td class="td-mono">INV-0004</td><td><strong>Carpeta AZ archivador</strong></td><td><span class="badge yellow">PAPELERÍA</span></td><td class="td-muted">85</td><td class="td-muted">50</td><td class="td-muted">300</td><td class="td-muted">$8.500</td><td><span class="badge green">NORMAL</span></td></tr>
+            <tr><td class="td-mono">INV-0005</td><td><strong>Silla ergonómica</strong></td><td><span class="badge blue">MOBILIARIO</span></td><td class="td-muted">12</td><td class="td-muted">5</td><td class="td-muted">30</td><td class="td-muted">$420.000</td><td><span class="badge green">NORMAL</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ USUARIOS ══ -->
+      <div id="view-usuarios" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Usuarios & Roles</h1><p>Usuarios y permisos del módulo COMPRO</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-usuario')">+ Nuevo Usuario</button></div></div>
+        <div class="card"><div class="table-wrap" style="border:none;">
+          <table><thead><tr><th>Usuario</th><th>Cédula</th><th>Rol</th><th>Último Acceso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td><span class="badge blue">ADMIN</span></td><td class="td-muted">Hoy, 09:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#7c3aed;">RP</div><strong>Ricardo Pardo</strong></div></td><td class="td-muted">10543210</td><td><span class="badge purple">COMPRADOR</span></td><td class="td-muted">Hoy, 11:20</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#0891b2;">MV</div><strong>Mónica Vega</strong></div></td><td class="td-muted">10654321</td><td><span class="badge cyan">ALMACENISTA</span></td><td class="td-muted">Ayer, 15:45</td><td><span class="badge green">ACTIVO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ REPORTES ══ -->
+      <div id="view-reportes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Reportes</h1><p>Estadísticas y métricas del módulo COMPRO</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div><span class="stat-trend up">↑ 12%</span></div><div class="stat-value">$342M</div><div class="stat-label">Compras del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 4%</span></div><div class="stat-value">94%</div><div class="stat-label">OC a Tiempo</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend flat">—</span></div><div class="stat-value">4.3</div><div class="stat-label">Calif. Proveedores</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend down">↓ 2%</span></div><div class="stat-value">7.2%</div><div class="stat-label">Tasa Devoluciones</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Compras por Categoría</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Tecnología</span><span style="font-size:12px;color:var(--text-muted);">$140M · 41%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill purple" style="width:41%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Insumos</span><span style="font-size:12px;color:var(--text-muted);">$98M · 29%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:29%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Logística</span><span style="font-size:12px;color:var(--text-muted);">$56M · 16%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:16%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Papelería</span><span style="font-size:12px;color:var(--text-muted);">$28M · 8%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill yellow" style="width:8%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Otros</span><span style="font-size:12px;color:var(--text-muted);">$20M · 6%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill gray" style="width:6%;background:var(--gray-400);"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Evolución Compras</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Sep 2025</span><span class="td-muted">$280M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:82%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Oct 2025</span><span class="td-muted">$265M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:77%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Nov 2025</span><span class="td-muted">$310M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:91%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Dic 2025</span><span class="td-muted">$340M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:99%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Ene 2026</span><span class="td-muted">$305M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:89%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Feb 2026</span><span class="td-muted">$342M</span></div><div class="progress-bar"><div class="progress-fill purple" style="width:100%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-nueva-solicitud" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Solicitud de Compra</div><div class="modal-subtitle">Registrar requerimiento interno</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-solicitud')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Descripción <span>*</span></label><input class="form-input" type="text" placeholder="Qué se necesita comprar"/></div>
+      <div class="form-group"><label class="form-label">Solicitante <span>*</span></label><select class="form-select"><option>Celso Martínez</option><option>Jonathan Márquez</option><option>Ana González</option><option>Diego López</option></select></div>
+      <div class="form-group"><label class="form-label">Área</label><select class="form-select"><option>COMPRO</option><option>TI</option><option>GEHNOM</option><option>GEDCAL</option><option>SESATR</option></select></div>
+      <div class="form-group"><label class="form-label">Valor Estimado</label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Prioridad <span>*</span></label><select class="form-select"><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Requerida</label><input class="form-input" type="date"/></div>
+      <div class="form-group form-full"><label class="form-label">Justificación</label><textarea class="form-textarea" placeholder="Motivo del requerimiento..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-solicitud')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Solicitud enviada','success');closeAppModal('modal-nueva-solicitud')">Enviar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-oc" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Nueva Orden de Compra</div><div class="modal-subtitle">Emitir OC a proveedor</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-oc')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Proveedor <span>*</span></label><select class="form-select"><option>Suministros ABC</option><option>Tech Solutions</option><option>Transportes Rápidos</option><option>Papelería Nacional</option></select></div>
+      <div class="form-group"><label class="form-label">Solicitud Origen</label><select class="form-select"><option>SC-004</option><option>SC-005</option><option>Sin solicitud</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Emisión <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Fecha Entrega Est. <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group form-full"><label class="form-label">Descripción / Ítems <span>*</span></label><textarea class="form-textarea" placeholder="Detallar ítems, cantidades y valores..."></textarea></div>
+      <div class="form-group"><label class="form-label">Valor Total <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Condición de Pago</label><select class="form-select"><option>Crédito 30 días</option><option>Crédito 45 días</option><option>Contado</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-oc')">Cancelar</button><button class="btn btn-primary" onclick="showToast('OC emitida correctamente','success');closeAppModal('modal-nueva-oc')">Emitir OC</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-proveedor" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Proveedor</div><div class="modal-subtitle">Registrar proveedor en el sistema</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">NIT <span>*</span></label><input class="form-input" type="text" placeholder="000.000.000-0"/></div>
+      <div class="form-group"><label class="form-label">Razón Social <span>*</span></label><input class="form-input" type="text" placeholder="Nombre empresa"/></div>
+      <div class="form-group"><label class="form-label">Categoría <span>*</span></label><select class="form-select"><option>Insumos</option><option>Tecnología</option><option>Logística</option><option>Papelería</option><option>Mobiliario</option><option>Servicios</option></select></div>
+      <div class="form-group"><label class="form-label">Plazo de Pago</label><select class="form-select"><option>15 días</option><option>30 días</option><option>45 días</option><option>60 días</option><option>Contado</option></select></div>
+      <div class="form-group"><label class="form-label">Email Contacto <span>*</span></label><input class="form-input" type="email" placeholder="contacto@proveedor.com"/></div>
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="300 000 0000"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-proveedor')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Proveedor registrado','success');closeAppModal('modal-nuevo-proveedor')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-proveedor" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Suministros ABC S.A.S</div><div class="modal-subtitle">NIT: 900.123.456-1 · Activo</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-proveedor')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Categoría</label><input class="form-input" value="Insumos" readonly/></div>
+      <div class="form-group"><label class="form-label">Plazo de Pago</label><input class="form-input" value="30 días" readonly/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" value="ventas@abc.co" readonly/></div>
+      <div class="form-group"><label class="form-label">Calificación</label><input class="form-input" value="★★★★★ (4.8)" readonly/></div>
+      <div class="form-group"><label class="form-label">Total Compras</label><input class="form-input" value="$380.000.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Nº de OC</label><input class="form-input" value="22 órdenes" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-proveedor')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Editando proveedor...','info')">Editar</button></div>
+  </div>
+</div>
+
+<div id="modal-recepcion" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Registrar Recepción</div><div class="modal-subtitle">OC-2026-0081 · Tech Solutions</div></div><button class="modal-close" onclick="closeAppModal('modal-recepcion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Fecha Recepción <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Recibido por <span>*</span></label><select class="form-select"><option>Mónica Vega</option><option>Ricardo Pardo</option></select></div>
+      <div class="form-group"><label class="form-label">Nº Remisión</label><input class="form-input" type="text" placeholder="Nº remisión proveedor"/></div>
+      <div class="form-group"><label class="form-label">Estado Mercancía</label><select class="form-select"><option>Conforme</option><option>Parcial</option><option>Con novedad</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Observaciones</label><textarea class="form-textarea" placeholder="Novedades, faltantes, daños..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-recepcion')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Recepción registrada','success');closeAppModal('modal-recepcion')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-usuario" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Usuario</div><div class="modal-subtitle">Registrar usuario en COMPRO</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-usuario')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000"/></div>
+      <div class="form-group"><label class="form-label">Rol <span>*</span></label><select class="form-select"><option>ADMIN</option><option>COMPRADOR</option><option>ALMACENISTA</option><option>APROBADOR</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="usuario@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Área</label><select class="form-select"><option>COMPRO</option><option>Almacén</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-usuario')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Usuario registrado','success');closeAppModal('modal-nuevo-usuario')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/compras.js"></script>
+</body>
+</html>

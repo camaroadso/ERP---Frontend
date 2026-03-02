@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARKETING Y COMERCIAL</title>
+  <link rel="stylesheet" href="../css/marketing.css"/>
+  <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#e11d48;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">MARKETING</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Operaciones</div>
+          <button class="nav-item" data-nav="campanas" onclick="showView('campanas')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Campañas
+            <span class="nav-badge" style="background:#e11d48;">4</span>
+          </button>
+          <button class="nav-item" data-nav="contenido" onclick="showView('contenido')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Contenido
+          </button>
+          <button class="nav-item" data-nav="eventos" onclick="showView('eventos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+            Eventos
+            <span class="nav-badge orange">2</span>
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">CRM</div>
+          <button class="nav-item" data-nav="leads" onclick="showView('leads')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Leads & CRM
+          </button>
+          <button class="nav-item" data-nav="canales" onclick="showView('canales')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Canales & Redes
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Gestión</div>
+          <button class="nav-item" data-nav="usuarios" onclick="showView('usuarios')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Usuarios & Roles
+          </button>
+          <button class="nav-item" data-nav="reportes" onclick="showView('reportes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reportes
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo marketing y comercial</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Celso Martínez</div><div class="user-chip-role">Admin</div></div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div><span class="stat-trend up">↑ 1</span></div><div class="stat-value">4</div><div class="stat-label">Campañas Activas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><span class="stat-trend up">↑ 18</span></div><div class="stat-value">142</div><div class="stat-label">Leads del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div><span class="stat-trend up">↑ 3%</span></div><div class="stat-value">18.4%</div><div class="stat-label">Tasa Conversión</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><span class="stat-trend up">↑ 5</span></div><div class="stat-value">28</div><div class="stat-label">Publicaciones Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="stat-trend flat">—</span></div><div class="stat-value">2</div><div class="stat-label">Eventos Próximos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stat-trend up">↑ 12%</span></div><div class="stat-value">$48M</div><div class="stat-label">Presupuesto Usado</div></div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Campañas Activas</div><div class="card-subtitle">Progreso y rendimiento</div></div><button class="btn btn-secondary btn-sm" onclick="showView('campanas')">Ver todas</button></div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-size:13px;font-weight:700;">Lanzamiento Q1 2026</div><div style="font-size:11px;color:var(--text-muted);">Email + Redes · $12M</div></div><span class="badge red">ACTIVA</span></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill red" style="width:72%"></div></div><span class="progress-label">72%</span></div></div>
+              <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-size:13px;font-weight:700;">Reactivación Clientes</div><div style="font-size:11px;color:var(--text-muted);">Email · $4.5M</div></div><span class="badge red">ACTIVA</span></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill red" style="width:48%"></div></div><span class="progress-label">48%</span></div></div>
+              <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-size:13px;font-weight:700;">SEO Orgánico 2026</div><div style="font-size:11px;color:var(--text-muted);">Digital · $8M anual</div></div><span class="badge blue">EN CURSO</span></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill blue" style="width:25%"></div></div><span class="progress-label">25%</span></div></div>
+              <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-size:13px;font-weight:700;">Feria Sectorial Mar</div><div style="font-size:11px;color:var(--text-muted);">Evento · $18M</div></div><span class="badge orange">PRÓXIMA</span></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill orange" style="width:60%"></div></div><span class="progress-label">60%</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Leads Recientes</div><div class="card-subtitle">Últimas 48 horas</div></div><button class="btn btn-secondary btn-sm" onclick="showView('leads')">Ver CRM</button></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Empresa Inversiones XYZ</div><div style="font-size:11px;color:var(--text-muted);">LinkedIn · Hace 2 horas</div></div><span class="badge red">CALIENTE</span></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Constructora Delta</div><div style="font-size:11px;color:var(--text-muted);">Web · Hace 6 horas</div></div><span class="badge orange">TIBIO</span></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Comercial Omega S.A.</div><div style="font-size:11px;color:var(--text-muted);">Email · Ayer</div></div><span class="badge blue">FRÍO</span></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Grupo Empresarial Sur</div><div style="font-size:11px;color:var(--text-muted);">Referido · Ayer</div></div><span class="badge red">CALIENTE</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Rendimiento por Canal</div><div class="card-subtitle">Feb 2026</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">LinkedIn</span><span style="font-size:12px;color:var(--text-muted);">58 leads · 41%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:41%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Email Marketing</span><span style="font-size:12px;color:var(--text-muted);">42 leads · 29%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill red" style="width:29%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Sitio Web / SEO</span><span style="font-size:12px;color:var(--text-muted);">28 leads · 20%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:20%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Referidos</span><span style="font-size:12px;color:var(--text-muted);">14 leads · 10%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:10%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">KPIs Clave</div><div class="card-subtitle">Feb 2026 vs Ene 2026</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">CPC Promedio</span><div style="text-align:right;"><div style="font-size:14px;font-weight:900;">$1.840</div><span class="badge green">↓ 8%</span></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">CPL (Costo por Lead)</span><div style="text-align:right;"><div style="font-size:14px;font-weight:900;">$338.000</div><span class="badge green">↓ 12%</span></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">ROAS</span><div style="text-align:right;"><div style="font-size:14px;font-weight:900;">3.8x</div><span class="badge green">↑ 0.4x</span></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;"><span style="font-size:13px;font-weight:700;">Tasa Apertura Email</span><div style="text-align:right;"><div style="font-size:14px;font-weight:900;">24.6%</div><span class="badge green">↑ 3%</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CAMPAÑAS ══ -->
+      <div id="view-campanas" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Campañas</h1><p>Gestión de campañas de marketing</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-campana')">+ Nueva Campaña</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">4</div><div class="stat-label">Activas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">2</div><div class="stat-label">En Planeación</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">12</div><div class="stat-label">Finalizadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon yellow"></div></div><div class="stat-value">$80M</div><div class="stat-label">Presupuesto Total</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas</button><button class="tab-btn" onclick="activateTab(this)">Activas (4)</button><button class="tab-btn" onclick="activateTab(this)">Planeación (2)</button><button class="tab-btn" onclick="activateTab(this)">Finalizadas (12)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Campaña</th><th>Tipo</th><th>Presupuesto</th><th>Gastado</th><th>Leads</th><th>Conv.</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Lanzamiento Q1 2026</strong></td><td><span class="badge blue">MULTICANAL</span></td><td class="td-muted">$12.000.000</td><td class="td-muted">$8.640.000</td><td class="td-muted">68</td><td class="td-muted">21%</td><td class="td-muted">01/01/2026</td><td class="td-muted">31/03/2026</td><td><span class="badge red">ACTIVA</span></td></tr>
+            <tr><td><strong>Reactivación Clientes</strong></td><td><span class="badge orange">EMAIL</span></td><td class="td-muted">$4.500.000</td><td class="td-muted">$2.160.000</td><td class="td-muted">42</td><td class="td-muted">19%</td><td class="td-muted">10/02/2026</td><td class="td-muted">10/03/2026</td><td><span class="badge red">ACTIVA</span></td></tr>
+            <tr><td><strong>SEO Orgánico 2026</strong></td><td><span class="badge purple">DIGITAL</span></td><td class="td-muted">$8.000.000</td><td class="td-muted">$2.000.000</td><td class="td-muted">24</td><td class="td-muted">12%</td><td class="td-muted">01/01/2026</td><td class="td-muted">31/12/2026</td><td><span class="badge blue">EN CURSO</span></td></tr>
+            <tr><td><strong>Feria Sectorial Mar</strong></td><td><span class="badge yellow">EVENTO</span></td><td class="td-muted">$18.000.000</td><td class="td-muted">$10.800.000</td><td class="td-muted">8</td><td class="td-muted">—</td><td class="td-muted">01/02/2026</td><td class="td-muted">15/03/2026</td><td><span class="badge orange">PRÓXIMA</span></td></tr>
+            <tr><td><strong>Black Friday 2025</strong></td><td><span class="badge blue">MULTICANAL</span></td><td class="td-muted">$22.000.000</td><td class="td-muted">$22.000.000</td><td class="td-muted">186</td><td class="td-muted">24%</td><td class="td-muted">25/11/2025</td><td class="td-muted">30/11/2025</td><td><span class="badge green">FINALIZADA</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CONTENIDO ══ -->
+      <div id="view-contenido" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Contenido</h1><p>Publicaciones y material digital</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-contenido')">+ Nuevo Contenido</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">28</div><div class="stat-label">Publicaciones Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">8</div><div class="stat-label">En Borrador</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">4</div><div class="stat-label">Pendientes Aprobación</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">12.4K</div><div class="stat-label">Interacciones</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos</button><button class="tab-btn" onclick="activateTab(this)">LinkedIn</button><button class="tab-btn" onclick="activateTab(this)">Instagram</button><button class="tab-btn" onclick="activateTab(this)">Blog</button><button class="tab-btn" onclick="activateTab(this)">Email</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Título</th><th>Canal</th><th>Autor</th><th>Fecha</th><th>Interacciones</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Caso de éxito: Cliente Alfa S.A.</strong></td><td><span class="badge blue">LINKEDIN</span></td><td class="td-muted">V. Salinas</td><td class="td-muted">25/02/2026</td><td class="td-muted">1.240 👍</td><td><span class="badge green">PUBLICADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>5 claves para la gestión documental</strong></td><td><span class="badge green">BLOG</span></td><td class="td-muted">V. Salinas</td><td class="td-muted">22/02/2026</td><td class="td-muted">420 visitas</td><td><span class="badge green">PUBLICADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Newsletter Marzo 2026</strong></td><td><span class="badge orange">EMAIL</span></td><td class="td-muted">V. Salinas</td><td class="td-muted">01/03/2026</td><td class="td-muted">—</td><td><span class="badge orange">BORRADOR</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando a revisión...','info')">Revisar</button><button class="btn btn-primary btn-sm" onclick="showToast('Aprobado','success')">Aprobar</button></div></td></tr>
+            <tr><td><strong>Reels: Día a día en la empresa</strong></td><td><span class="badge purple">INSTAGRAM</span></td><td class="td-muted">P. Arango</td><td class="td-muted">03/03/2026</td><td class="td-muted">—</td><td><span class="badge blue">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando a revisión...','info')">Revisar</button><button class="btn btn-primary btn-sm" onclick="showToast('Aprobado','success')">Aprobar</button></div></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ LEADS & CRM ══ -->
+      <div id="view-leads" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Leads & CRM</h1><p>Prospectos y seguimiento comercial</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-lead')">+ Nuevo Lead</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 18</span></div><div class="stat-value">142</div><div class="stat-label">Total Leads Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">38</div><div class="stat-label">Calientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">56</div><div class="stat-label">Tibios</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 3%</span></div><div class="stat-value">18.4%</div><div class="stat-label">Tasa Conversión</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos (142)</button><button class="tab-btn" onclick="activateTab(this)">Calientes (38)</button><button class="tab-btn" onclick="activateTab(this)">Tibios (56)</button><button class="tab-btn" onclick="activateTab(this)">Fríos (48)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Empresa</th><th>Contacto</th><th>Canal</th><th>Campaña</th><th>Fecha</th><th>Temperatura</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inversiones XYZ</strong></td><td class="td-muted">Carlos Pérez</td><td><span class="badge blue">LINKEDIN</span></td><td class="td-muted">Lanzamiento Q1</td><td class="td-muted">27/02/2026</td><td><span class="badge red">CALIENTE</span></td><td><span class="badge orange">EN SEGUIMIENTO</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo contacto...','info')">Contactar</button></td></tr>
+            <tr><td><strong>Constructora Delta</strong></td><td class="td-muted">María León</td><td><span class="badge green">WEB</span></td><td class="td-muted">SEO Orgánico</td><td class="td-muted">27/02/2026</td><td><span class="badge orange">TIBIO</span></td><td><span class="badge orange">EN SEGUIMIENTO</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo contacto...','info')">Contactar</button></td></tr>
+            <tr><td><strong>Comercial Omega S.A.</strong></td><td class="td-muted">Luis Suárez</td><td><span class="badge orange">EMAIL</span></td><td class="td-muted">Reactivación</td><td class="td-muted">26/02/2026</td><td><span class="badge blue">FRÍO</span></td><td><span class="badge gray">NUEVO</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo contacto...','info')">Contactar</button></td></tr>
+            <tr><td><strong>Grupo Empresarial Sur</strong></td><td class="td-muted">Ana Torres</td><td><span class="badge purple">REFERIDO</span></td><td class="td-muted">Orgánico</td><td class="td-muted">26/02/2026</td><td><span class="badge red">CALIENTE</span></td><td><span class="badge blue">EN PROPUESTA</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo propuesta...','info')">Propuesta</button></td></tr>
+            <tr><td><strong>Tecnologías Norte</strong></td><td class="td-muted">Jorge Ruiz</td><td><span class="badge blue">LINKEDIN</span></td><td class="td-muted">Lanzamiento Q1</td><td class="td-muted">25/02/2026</td><td><span class="badge red">CALIENTE</span></td><td><span class="badge green">CONVERTIDO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CANALES ══ -->
+      <div id="view-canales" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Canales & Redes</h1><p>Rendimiento por canal de comunicación</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Sincronizando canales...','info')">Sincronizar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 420</span></div><div class="stat-value">8.4K</div><div class="stat-label">Seguidores LinkedIn</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div><span class="stat-trend up">↑ 280</span></div><div class="stat-value">5.2K</div><div class="stat-label">Seguidores Instagram</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend up">↑ 60</span></div><div class="stat-value">1.8K</div><div class="stat-label">Suscriptores Email</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 8%</span></div><div class="stat-value">3.2K</div><div class="stat-label">Visitas Web/Mes</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Métricas por Canal</div><div class="card-subtitle">Feb 2026</div></div>
+          <div class="table-wrap" style="border:none;">
+            <table><thead><tr><th>Canal</th><th>Seguidores</th><th>Alcance</th><th>Interacciones</th><th>Leads</th><th>Conversión</th><th>Tendencia</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#0077b5;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:900;">in</div><strong>LinkedIn</strong></div></td><td class="td-muted">8.4K</td><td class="td-muted">42.000</td><td class="td-muted">2.100</td><td class="td-muted">58</td><td class="td-muted">5.0%</td><td><span class="badge green">↑ 12%</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#e1306c;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:900;">IG</div><strong>Instagram</strong></div></td><td class="td-muted">5.2K</td><td class="td-muted">28.000</td><td class="td-muted">3.640</td><td class="td-muted">14</td><td class="td-muted">0.5%</td><td><span class="badge green">↑ 8%</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#ea4335;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:900;">@</div><strong>Email</strong></div></td><td class="td-muted">1.8K</td><td class="td-muted">1.800</td><td class="td-muted">443</td><td class="td-muted">42</td><td class="td-muted">24.6%</td><td><span class="badge green">↑ 3%</span></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div style="width:28px;height:28px;border-radius:8px;background:#4285f4;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:900;">W</div><strong>Sitio Web</strong></div></td><td class="td-muted">—</td><td class="td-muted">3.200</td><td class="td-muted">480</td><td class="td-muted">28</td><td class="td-muted">0.9%</td><td><span class="badge orange">↑ 5%</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EVENTOS ══ -->
+      <div id="view-eventos" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Eventos</h1><p>Organización y seguimiento de eventos</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-evento')">+ Nuevo Evento</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">2</div><div class="stat-label">Próximos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">1</div><div class="stat-label">En Organización</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">8</div><div class="stat-label">Realizados Año</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div></div><div class="stat-value">$38M</div><div class="stat-label">Inversión Eventos</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Evento</th><th>Tipo</th><th>Fecha</th><th>Lugar</th><th>Asistentes</th><th>Presupuesto</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Feria Sectorial Medellín</strong></td><td><span class="badge purple">PRESENCIAL</span></td><td class="td-muted">15/03/2026</td><td class="td-muted">Centro de Conv. Pte.</td><td class="td-muted">~200</td><td class="td-muted">$18.000.000</td><td><span class="badge orange">EN PREP.</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-evento')">Ver detalle</button></td></tr>
+            <tr><td><strong>Webinar: IA en Gestión Documental</strong></td><td><span class="badge blue">VIRTUAL</span></td><td class="td-muted">05/03/2026</td><td class="td-muted">Zoom · Online</td><td class="td-muted">~80</td><td class="td-muted">$2.000.000</td><td><span class="badge orange">EN PREP.</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-evento')">Ver detalle</button></td></tr>
+            <tr><td><strong>Desayuno de Negocios Ene</strong></td><td><span class="badge purple">PRESENCIAL</span></td><td class="td-muted">28/01/2026</td><td class="td-muted">Hotel Marriott Bogotá</td><td class="td-muted">45</td><td class="td-muted">$6.500.000</td><td><span class="badge green">REALIZADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ USUARIOS ══ -->
+      <div id="view-usuarios" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Usuarios & Roles</h1><p>Usuarios y permisos del módulo MARCOM</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-usuario')">+ Nuevo Usuario</button></div></div>
+        <div class="card"><div class="table-wrap" style="border:none;">
+          <table><thead><tr><th>Usuario</th><th>Cédula</th><th>Rol</th><th>Último Acceso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td><span class="badge blue">ADMIN</span></td><td class="td-muted">Hoy, 09:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#e11d48;">VS</div><strong>Valentina Salinas</strong></div></td><td class="td-muted">10765432</td><td><span class="badge red">LÍDER MKT</span></td><td class="td-muted">Hoy, 10:45</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#7c3aed;">PA</div><strong>Paula Arango</strong></div></td><td class="td-muted">10876543</td><td><span class="badge purple">DISEÑADORA</span></td><td class="td-muted">Hoy, 11:00</td><td><span class="badge green">ACTIVO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ REPORTES ══ -->
+      <div id="view-reportes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Reportes</h1><p>Estadísticas y métricas del módulo MARCOM</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div><span class="stat-trend up">↑ 12%</span></div><div class="stat-value">$48M</div><div class="stat-label">Presupuesto Ejecutado</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 0.4x</span></div><div class="stat-value">3.8x</div><div class="stat-label">ROAS</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 3%</span></div><div class="stat-value">18.4%</div><div class="stat-label">Tasa Conversión</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend down">↓ 12%</span></div><div class="stat-value">$338K</div><div class="stat-label">CPL Promedio</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Leads por Mes</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Sep 2025</span><span class="td-muted">98 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:69%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Oct 2025</span><span class="td-muted">112 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:79%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Nov 2025</span><span class="td-muted">186 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:100%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Dic 2025</span><span class="td-muted">108 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:76%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Ene 2026</span><span class="td-muted">124 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:87%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Feb 2026</span><span class="td-muted">142 leads</span></div><div class="progress-bar"><div class="progress-fill red" style="width:100%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Presupuesto por Canal</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Eventos</span><span style="font-size:12px;color:var(--text-muted);">$20M · 42%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:42%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Digital / Pauta</span><span style="font-size:12px;color:var(--text-muted);">$16M · 33%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill blue" style="width:33%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Email & CRM</span><span style="font-size:12px;color:var(--text-muted);">$8M · 17%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill red" style="width:17%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Contenido</span><span style="font-size:12px;color:var(--text-muted);">$4M · 8%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill purple" style="width:8%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-nueva-campana" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Nueva Campaña</div><div class="modal-subtitle">Registrar campaña de marketing</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-campana')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombre de la campaña"/></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Multicanal</option><option>Email</option><option>Digital</option><option>Evento</option><option>Redes Sociales</option></select></div>
+      <div class="form-group"><label class="form-label">Presupuesto <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Fecha Inicio <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Fecha Fin <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Responsable</label><select class="form-select"><option>Valentina Salinas</option><option>Paula Arango</option><option>Celso Martínez</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Objetivo</label><textarea class="form-textarea" placeholder="Objetivo de la campaña, métricas esperadas..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-campana')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Campaña creada','success');closeAppModal('modal-nueva-campana')">Crear</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-contenido" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Contenido</div><div class="modal-subtitle">Registrar publicación o material</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-contenido')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Título <span>*</span></label><input class="form-input" type="text" placeholder="Título de la publicación"/></div>
+      <div class="form-group"><label class="form-label">Canal <span>*</span></label><select class="form-select"><option>LinkedIn</option><option>Instagram</option><option>Blog</option><option>Email</option></select></div>
+      <div class="form-group"><label class="form-label">Campaña Asociada</label><select class="form-select"><option>Lanzamiento Q1</option><option>Reactivación Clientes</option><option>SEO Orgánico</option><option>Ninguna</option></select></div>
+      <div class="form-group"><label class="form-label">Autor</label><select class="form-select"><option>Valentina Salinas</option><option>Paula Arango</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Publicación</label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Estado</label><select class="form-select"><option>Borrador</option><option>Pendiente Aprobación</option><option>Programado</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Contenido / Copy</label><textarea class="form-textarea" placeholder="Texto de la publicación..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-contenido')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Contenido guardado','success');closeAppModal('modal-nuevo-contenido')">Guardar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-lead" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Lead</div><div class="modal-subtitle">Registrar prospecto comercial</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-lead')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Empresa <span>*</span></label><input class="form-input" type="text" placeholder="Nombre empresa"/></div>
+      <div class="form-group"><label class="form-label">Contacto <span>*</span></label><input class="form-input" type="text" placeholder="Nombre del contacto"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="contacto@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="300 000 0000"/></div>
+      <div class="form-group"><label class="form-label">Canal Origen <span>*</span></label><select class="form-select"><option>LinkedIn</option><option>Web</option><option>Email</option><option>Referido</option><option>Evento</option></select></div>
+      <div class="form-group"><label class="form-label">Temperatura</label><select class="form-select"><option>Caliente</option><option>Tibio</option><option>Frío</option></select></div>
+      <div class="form-group"><label class="form-label">Campaña</label><select class="form-select"><option>Lanzamiento Q1</option><option>Reactivación</option><option>SEO Orgánico</option><option>Orgánico</option></select></div>
+      <div class="form-group"><label class="form-label">Valor Estimado</label><input class="form-input" type="number" placeholder="0"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-lead')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Lead registrado','success');closeAppModal('modal-nuevo-lead')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-evento" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Evento</div><div class="modal-subtitle">Registrar evento de marketing</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-evento')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group form-full"><label class="form-label">Nombre del Evento <span>*</span></label><input class="form-input" type="text" placeholder="Nombre del evento"/></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Presencial</option><option>Virtual</option><option>Híbrido</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Lugar</label><input class="form-input" type="text" placeholder="Ciudad, venue o plataforma"/></div>
+      <div class="form-group"><label class="form-label">Asistentes Esperados</label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Presupuesto</label><input class="form-input" type="number" placeholder="0"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-evento')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Evento registrado','success');closeAppModal('modal-nuevo-evento')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-evento" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Feria Sectorial Medellín</div><div class="modal-subtitle">15/03/2026 · Centro de Convenciones Pte.</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-evento')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Tipo</label><input class="form-input" value="Presencial" readonly/></div>
+      <div class="form-group"><label class="form-label">Estado</label><input class="form-input" value="En Preparación" readonly/></div>
+      <div class="form-group"><label class="form-label">Asistentes Esperados</label><input class="form-input" value="~200" readonly/></div>
+      <div class="form-group"><label class="form-label">Presupuesto</label><input class="form-input" value="$18.000.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Responsable</label><input class="form-input" value="Valentina Salinas" readonly/></div>
+      <div class="form-group"><label class="form-label">Leads Estimados</label><input class="form-input" value="~40 prospectos" readonly/></div>
+    </div>
+    <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);margin-top:4px;">
+      <div style="font-size:12px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;">Checklist</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#22c55e;">✓</span> Stand y material impreso confirmado</div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#22c55e;">✓</span> Registro equipo asistente</div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#f97316;">⏳</span> Presentación pitch final</div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="color:#94a3b8;">○</span> Envío invitaciones clientes</div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-evento')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Editando evento...','info')">Editar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-usuario" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Usuario</div><div class="modal-subtitle">Registrar usuario en MARCOM</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-usuario')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000"/></div>
+      <div class="form-group"><label class="form-label">Rol <span>*</span></label><select class="form-select"><option>ADMIN</option><option>LÍDER MKT</option><option>DISEÑADOR</option><option>ANALISTA</option><option>COMMUNITY MGR</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="usuario@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Área</label><input class="form-input" value="MARCOM" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-usuario')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Usuario registrado','success');closeAppModal('modal-nuevo-usuario')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/marketing.js"></script>
+</body>
+</html>

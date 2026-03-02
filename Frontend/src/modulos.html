@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GDC – Módulos del Sistema</title>
+  <link rel="stylesheet" href="../css/modulos.css"/>
+  <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<header class="modules-topbar">
+  <div class="modules-logo">
+    <div class="modules-logo-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <polyline points="8 13 10.5 15.5 16 10"/>
+      </svg>
+    </div>
+    <div class="modules-logo-text">
+      <div class="l1">Gestion Documental y Calidad</div>
+      <div class="l2">Sistema ERP Empresarial</div>
+    </div>
+  </div>
+  <div class="modules-topbar-right">
+    <button class="icon-btn" onclick="toggleDark()">
+      <svg id="dark-icon-modules" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    </button>
+    <div class="divider-v"></div>
+    <div class="user-chip" onclick="toggleUserMenu()">
+      <div style="text-align:right;">
+        <div class="user-chip-name">Celso Martínez</div>
+        <div class="user-chip-role">Administrador</div>
+      </div>
+      <div class="avatar">CM</div>
+      <!-- dropdown -->
+      <div class="user-dropdown" id="user-dropdown">
+        <button class="dd-item" onclick="Perfil()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Mi Perfil
+        </button>
+        <div class="dd-divider"></div>
+        <button class="dd-item danger" onclick="cerrarSesion()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── BODY ── -->
+<main class="modules-body">
+  <div class="modules-header">
+    <h1>Selecciona un Módulo</h1>
+    <p>Accede a los módulos del sistema ingresando la llave correspondiente.</p>
+  </div>
+
+  <div class="modules-grid">
+
+    <!-- Contabilidad -->
+    <div class="module-card mod-contabilidad">
+      <div class="module-icon ic-blue">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="module-name">Contabilidad</div>
+      <div class="module-desc">Estados financieros y libros contables.</div>
+      <!-- Referenciación como en ex.html (600-610) -->
+      <button class="module-enter" onclick="openKeyModal('Contabilidad','ic-blue','CONPRE','contabilidad','./mod/contabilidad.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Gestión Humana -->
+    <div class="module-card mod-gehnom">
+      <div class="module-icon ic-orange">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="module-name">Gestión Humana y Nómina</div>
+      <div class="module-desc">Talento humano y liquidación de sueldos.</div>
+      <button class="module-enter" onclick="openKeyModal('Gestión Humana y Nómina','ic-orange','GEHNOM','gehnom','./mod/humanidades.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Tesorería -->
+    <div class="module-card mod-tesoreria">
+      <div class="module-icon ic-green">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <div class="module-name">Tesorería y Cuentas por Pagar</div>
+      <div class="module-desc">Flujo de caja y obligaciones financieras.</div>
+      <button class="module-enter" onclick="openKeyModal('Tesorería y Cuentas por Pagar','ic-green','TESCXP','tesoreria','./mod/tesoreria.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Compras -->
+    <div class="module-card mod-compras">
+      <div class="module-icon ic-purple">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
+      <div class="module-name">Compras y Proveedores</div>
+      <div class="module-desc">Gestión de cadena de suministro.</div>
+      <button class="module-enter" onclick="openKeyModal('Compras y Proveedores','ic-purple','COMPRO','compras','./mod/compras.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Marketing -->
+    <div class="module-card mod-marketing">
+      <div class="module-icon ic-pink">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div class="module-name">Marketing</div>
+      <div class="module-desc">Campañas y posicionamiento de marca.</div>
+      <button class="module-enter" onclick="openKeyModal('Marketing','ic-pink','MARCOM','marketing','./mod/marketing.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Facturación -->
+    <div class="module-card mod-facturacion">
+      <div class="module-icon ic-cyan">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="module-name">Facturación y Cartera</div>
+      <div class="module-desc">Ingresos y seguimiento de cobros.</div>
+      <button class="module-enter" onclick="openKeyModal('Facturación y Cartera','ic-cyan','FACCAR','facturacion','./mod/facturacion.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- SST -->
+    <div class="module-card mod-sesatr">
+      <div class="module-icon ic-red">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="module-name">Seguridad y Salud en el Trabajo</div>
+      <div class="module-desc">Prevención y normatividad laboral.</div>
+      <button class="module-enter" onclick="openKeyModal('Seguridad y Salud en el Trabajo','ic-red','SESATR','sesatr','./mod/sst.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Financiera -->
+    <div class="module-card mod-financiera">
+      <div class="module-icon ic-yellow">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="module-name">Financiera</div>
+      <div class="module-desc">Presupuestos y análisis de inversión.</div>
+      <button class="module-enter" onclick="openKeyModal('Financiera','ic-yellow','FINANZ','financiera','./mod/financiera.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <!-- GEDCAL -->
+    <div class="module-card mod-gedcal">
+      <div class="module-icon ic-blue">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+        <polyline points="13 2 13 9 20 9"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+      </div>
+      <div class="module-name">Gestión Documental y Calidad</div>
+      <div class="module-desc">Control de procesos y archivo digital.</div>
+      <button class="module-enter" onclick="openKeyModal('Gestión Documental y Calidad','ic-blue','GEDCAL','gedcal','./mod/documental.html')">
+        INGRESAR AL MÓDULO
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── KEY MODAL ── -->
+<div id="key-modal-overlay" class="modal-overlay">
+  <div class="key-modal">
+    <div class="key-modal-icon" id="key-modal-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="key-modal-title" id="key-modal-title">Llave de acceso</div>
+    <div class="key-modal-sub" id="key-modal-sub">Ingresa la llave del módulo para continuar</div>
+    <div class="key-input-wrap">
+      <svg class="ki-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      <input id="key-input" class="key-input" type="password" placeholder="LLAVE-DE-ACCESO" autocomplete="off"/>
+      <button class="key-toggle" type="button" onclick="toggleKeyVis()">
+        <svg id="key-eye" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+    <div class="key-error" id="key-error"></div>
+    <button class="btn-enter" onclick="checkKey()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Ingresar al módulo
+    </button>
+    <button class="btn-cancel" onclick="closeKeyModal()">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="../js/modulos.js"></script>
+</body>
+</html>

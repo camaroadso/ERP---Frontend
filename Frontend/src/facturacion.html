@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facturación y Cartera</title>
+  <link rel="stylesheet" href="../css/facturacion.css"/>
+    <script src="../js/oscuro.js" defer></script>
+  <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#0891b2;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">Facturación</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Documentos</div>
+          <button class="nav-item" data-nav="facturas" onclick="showView('facturas')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+            Facturas
+            <span class="nav-badge" style="background:#0891b2;">14</span>
+          </button>
+          <button class="nav-item" data-nav="notas" onclick="showView('notas')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Notas Crédito / Débito
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Cartera</div>
+          <button class="nav-item" data-nav="cartera" onclick="showView('cartera')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Cartera
+            <span class="nav-badge orange">6</span>
+          </button>
+          <button class="nav-item" data-nav="recaudos" onclick="showView('recaudos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Recaudos
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Maestros</div>
+          <button class="nav-item" data-nav="clientes" onclick="showView('clientes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Clientes
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Gestión</div>
+          <button class="nav-item" data-nav="usuarios" onclick="showView('usuarios')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Usuarios & Roles
+          </button>
+          <button class="nav-item" data-nav="reportes" onclick="showView('reportes')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Reportes
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo facturacion y cartera</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar factura, cliente..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Celso Martínez</div><div class="user-chip-role">Admin</div></div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><span class="stat-trend up">↑ 14%</span></div><div class="stat-value">$842M</div><div class="stat-label">Facturado del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><span class="stat-trend up">↑ 9%</span></div><div class="stat-value">$614M</div><div class="stat-label">Recaudado del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div><span class="stat-trend down">↓ 3%</span></div><div class="stat-value">$228M</div><div class="stat-label">Cartera Pendiente</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><span class="stat-trend flat">—</span></div><div class="stat-value">6</div><div class="stat-label">Facturas Vencidas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><span class="stat-trend up">↑ 6</span></div><div class="stat-value">48</div><div class="stat-label">Facturas Emitidas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><span class="stat-trend up">↑ 2</span></div><div class="stat-value">62</div><div class="stat-label">Clientes Activos</div></div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Facturas Recientes</div><div class="card-subtitle">Últimas emitidas</div></div><button class="btn btn-secondary btn-sm" onclick="showView('facturas')">Ver todas</button></div>
+            <div class="table-wrap" style="border:none;">
+              <table><thead><tr><th>Nº Factura</th><th>Cliente</th><th>Valor</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td class="td-mono">F-2026-0098</td><td class="td-muted">Inversiones XYZ</td><td class="td-muted">$120M</td><td><span class="badge green">PAGADA</span></td></tr>
+                <tr><td class="td-mono">F-2026-0097</td><td class="td-muted">Comercial Gamma</td><td class="td-muted">$84M</td><td><span class="badge orange">PENDIENTE</span></td></tr>
+                <tr><td class="td-mono">F-2026-0096</td><td class="td-muted">Distribuidora Beta</td><td class="td-muted">$45M</td><td><span class="badge red">VENCIDA</span></td></tr>
+                <tr><td class="td-mono">F-2026-0095</td><td class="td-muted">Inversiones Delta</td><td class="td-muted">$83M</td><td><span class="badge orange">PENDIENTE</span></td></tr>
+              </tbody></table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Cartera por Edad</div><div class="card-subtitle">Distribución de mora</div></div><button class="btn btn-secondary btn-sm" onclick="showView('cartera')">Ver detalle</button></div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Al día (0–30 días)</span><span style="font-size:12px;color:var(--text-muted);">$142M · 62%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill green" style="width:62%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">En mora (31–60)</span><span style="font-size:12px;color:var(--text-muted);">$54M · 24%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill orange" style="width:24%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Mora alta (61–90)</span><span style="font-size:12px;color:var(--text-muted);">$22M · 10%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill red" style="width:10%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Crítica (>90 días)</span><span style="font-size:12px;color:var(--text-muted);">$10M · 4%</span></div><div class="progress-bar" style="height:8px;"><div class="progress-fill red" style="width:4%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Facturación Mensual</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Sep 2025</span><span class="td-muted">$720M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:85%;background:#0891b2;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Oct 2025</span><span class="td-muted">$740M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:88%;background:#0891b2;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Nov 2025</span><span class="td-muted">$810M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:96%;background:#0891b2;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Dic 2025</span><span class="td-muted">$780M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:93%;background:#0891b2;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Ene 2026</span><span class="td-muted">$738M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:88%;background:#0891b2;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Feb 2026</span><span class="td-muted">$842M</span></div><div class="progress-bar"><div class="progress-fill cyan" style="width:100%;background:#0891b2;"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Top Clientes</div><div class="card-subtitle">Por facturación Feb 2026</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Inversiones XYZ</span><span style="font-size:12px;color:var(--text-muted);">$180M</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:84%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Comercial Gamma</span><span style="font-size:12px;color:var(--text-muted);">$148M</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:69%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Inversiones Delta</span><span style="font-size:12px;color:var(--text-muted);">$120M</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:56%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Distribuidora Beta</span><span style="font-size:12px;color:var(--text-muted);">$96M</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:45%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Constructora Delta</span><span style="font-size:12px;color:var(--text-muted);">$72M</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:34%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ FACTURAS ══ -->
+      <div id="view-facturas" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Facturas</h1><p>Gestión de facturación electrónica</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-factura')">+ Nueva Factura</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"></div><span class="stat-trend up">↑ 14%</span></div><div class="stat-value">$842M</div><div class="stat-label">Total Emitido</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">28</div><div class="stat-label">Pagadas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">14</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">6</div><div class="stat-label">Vencidas</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas (48)</button><button class="tab-btn" onclick="activateTab(this)">Pendientes (14)</button><button class="tab-btn" onclick="activateTab(this)">Vencidas (6)</button><button class="tab-btn" onclick="activateTab(this)">Pagadas (28)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Nº Factura</th><th>Cliente</th><th>NIT</th><th>Fecha</th><th>Vencimiento</th><th>Valor</th><th>IVA</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">F-2026-0098</td><td><strong>Inversiones XYZ</strong></td><td class="td-muted">900.111.222-3</td><td class="td-muted">20/02/2026</td><td class="td-muted">22/03/2026</td><td class="td-muted">$103.4M</td><td class="td-muted">$16.6M</td><td class="td-muted"><strong>$120M</strong></td><td><span class="badge green">PAGADA</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">F-2026-0097</td><td><strong>Comercial Gamma</strong></td><td class="td-muted">800.333.444-5</td><td class="td-muted">18/02/2026</td><td class="td-muted">20/03/2026</td><td class="td-muted">$72.4M</td><td class="td-muted">$11.6M</td><td class="td-muted"><strong>$84M</strong></td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando cobro...','info')">Cobrar</button><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td></tr>
+            <tr><td class="td-mono">F-2026-0096</td><td><strong>Distribuidora Beta</strong></td><td class="td-muted">700.555.666-7</td><td class="td-muted">25/01/2026</td><td class="td-muted">24/02/2026</td><td class="td-muted">$38.8M</td><td class="td-muted">$6.2M</td><td class="td-muted"><strong>$45M</strong></td><td><span class="badge red">VENCIDA</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-primary btn-sm" onclick="showToast('Enviando cobro urgente...','info')">Cobro Urgente</button><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td></tr>
+            <tr><td class="td-mono">F-2026-0095</td><td><strong>Inversiones Delta</strong></td><td class="td-muted">600.777.888-9</td><td class="td-muted">15/02/2026</td><td class="td-muted">17/03/2026</td><td class="td-muted">$71.6M</td><td class="td-muted">$11.4M</td><td class="td-muted"><strong>$83M</strong></td><td><span class="badge orange">PENDIENTE</span></td><td><div style="display:flex;gap:4px;"><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando cobro...','info')">Cobrar</button><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ NOTAS CRÉDITO/DÉBITO ══ -->
+      <div id="view-notas" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Notas Crédito / Débito</h1><p>Documentos de ajuste y corrección</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-nota')">+ Nueva Nota</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">8</div><div class="stat-label">Notas Crédito</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">3</div><div class="stat-label">Notas Débito</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">$28M</div><div class="stat-label">Total Créditos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">$4.5M</div><div class="stat-label">Total Débitos</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todas</button><button class="tab-btn" onclick="activateTab(this)">Notas Crédito (8)</button><button class="tab-btn" onclick="activateTab(this)">Notas Débito (3)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Nº Nota</th><th>Tipo</th><th>Factura Ref.</th><th>Cliente</th><th>Motivo</th><th>Valor</th><th>Fecha</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">NC-2026-0012</td><td><span class="badge green">CRÉDITO</span></td><td class="td-mono">F-2026-0090</td><td class="td-muted">Comercial Gamma</td><td class="td-muted">Devolución parcial</td><td class="td-muted">$12.000.000</td><td class="td-muted">22/02/2026</td><td><span class="badge green">APLICADA</span></td></tr>
+            <tr><td class="td-mono">NC-2026-0011</td><td><span class="badge green">CRÉDITO</span></td><td class="td-mono">F-2026-0088</td><td class="td-muted">Inversiones XYZ</td><td class="td-muted">Descuento comercial</td><td class="td-muted">$8.000.000</td><td class="td-muted">15/02/2026</td><td><span class="badge green">APLICADA</span></td></tr>
+            <tr><td class="td-mono">ND-2026-0003</td><td><span class="badge red">DÉBITO</span></td><td class="td-mono">F-2026-0085</td><td class="td-muted">Distribuidora Beta</td><td class="td-muted">Intereses mora</td><td class="td-muted">$2.200.000</td><td class="td-muted">10/02/2026</td><td><span class="badge orange">PENDIENTE</span></td></tr>
+            <tr><td class="td-mono">NC-2026-0010</td><td><span class="badge green">CRÉDITO</span></td><td class="td-mono">F-2026-0082</td><td class="td-muted">Inversiones Delta</td><td class="td-muted">Error en precio</td><td class="td-muted">$5.000.000</td><td class="td-muted">05/02/2026</td><td><span class="badge green">APLICADA</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CARTERA ══ -->
+      <div id="view-cartera" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Cartera</h1><p>Seguimiento de cobros y mora</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando recordatorios masivos...','info')">Enviar Recordatorios</button><button class="btn btn-primary btn-sm" onclick="showToast('Generando informe...','info')">Informe Cartera</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"></div></div><div class="stat-value">$228M</div><div class="stat-label">Cartera Total</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">$142M</div><div class="stat-label">Al Día</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">$54M</div><div class="stat-label">En Mora</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">$32M</div><div class="stat-label">Mora Crítica</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Toda la Cartera</button><button class="tab-btn" onclick="activateTab(this)">Al Día</button><button class="tab-btn" onclick="activateTab(this)">En Mora (31–60)</button><button class="tab-btn" onclick="activateTab(this)">Crítica (>60)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Cliente</th><th>Facturas</th><th>Valor Total</th><th>Pagado</th><th>Saldo</th><th>Días Mora</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inversiones XYZ</strong></td><td class="td-muted">3 fact.</td><td class="td-muted">$360M</td><td class="td-muted">$240M</td><td><strong>$120M</strong></td><td class="td-muted">0</td><td><span class="badge green">AL DÍA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Comercial Gamma</strong></td><td class="td-muted">2 fact.</td><td class="td-muted">$168M</td><td class="td-muted">$84M</td><td><strong>$84M</strong></td><td class="td-muted">0</td><td><span class="badge green">AL DÍA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Distribuidora Beta</strong></td><td class="td-muted">2 fact.</td><td class="td-muted">$90M</td><td class="td-muted">$45M</td><td><strong>$45M</strong></td><td class="td-muted" style="color:#dc2626;">28</td><td><span class="badge orange">EN MORA</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Enviando cobro...','info')">Gestionar</button></td></tr>
+            <tr><td><strong>Constructora Delta</strong></td><td class="td-muted">1 fact.</td><td class="td-muted">$72M</td><td class="td-muted">$50M</td><td><strong>$22M</strong></td><td class="td-muted" style="color:#dc2626;">65</td><td><span class="badge red">CRÍTICA</span></td><td><button class="btn btn-primary btn-sm" onclick="showToast('Iniciando proceso jurídico...','info')">Cobro Jurídico</button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ RECAUDOS ══ -->
+      <div id="view-recaudos" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Recaudos</h1><p>Registro de pagos recibidos</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-recaudo')">+ Registrar Pago</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 9%</span></div><div class="stat-value">$614M</div><div class="stat-label">Recaudado del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">32</div><div class="stat-label">Pagos Recibidos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"></div></div><div class="stat-value">$19.2M</div><div class="stat-label">Promedio por Pago</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">72.9%</div><div class="stat-label">% Recaudo / Facturado</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>ID Pago</th><th>Cliente</th><th>Factura</th><th>Forma de Pago</th><th>Fecha</th><th>Valor</th><th>Aplicado a</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">PAG-0248</td><td><strong>Inversiones XYZ</strong></td><td class="td-mono">F-2026-0098</td><td><span class="badge cyan">TRANSFERENCIA</span></td><td class="td-muted">22/02/2026</td><td style="font-weight:700;color:#16a34a;">$120.000.000</td><td class="td-muted">Pago total</td></tr>
+            <tr><td class="td-mono">PAG-0247</td><td><strong>Comercial Gamma</strong></td><td class="td-mono">F-2026-0093</td><td><span class="badge blue">CHEQUE</span></td><td class="td-muted">20/02/2026</td><td style="font-weight:700;color:#16a34a;">$84.000.000</td><td class="td-muted">Pago total</td></tr>
+            <tr><td class="td-mono">PAG-0246</td><td><strong>Inversiones Delta</strong></td><td class="td-mono">F-2026-0092</td><td><span class="badge cyan">TRANSFERENCIA</span></td><td class="td-muted">19/02/2026</td><td style="font-weight:700;color:#16a34a;">$60.000.000</td><td class="td-muted">Pago parcial</td></tr>
+            <tr><td class="td-mono">PAG-0245</td><td><strong>Distribuidora Beta</strong></td><td class="td-mono">F-2026-0089</td><td><span class="badge green">EFECTIVO</span></td><td class="td-muted">15/02/2026</td><td style="font-weight:700;color:#16a34a;">$45.000.000</td><td class="td-muted">Pago total</td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ CLIENTES ══ -->
+      <div id="view-clientes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Clientes</h1><p>Directorio de clientes y condiciones comerciales</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-cliente')">+ Nuevo Cliente</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"></div></div><div class="stat-value">62</div><div class="stat-label">Activos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">8</div><div class="stat-label">En Cobro Jurídico</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div></div><div class="stat-value">5</div><div class="stat-label">Bloqueados</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">35 días</div><div class="stat-label">Plazo Promedio</div></div>
+        </div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">Todos</button><button class="tab-btn" onclick="activateTab(this)">Activos (62)</button><button class="tab-btn" onclick="activateTab(this)">Bloqueados (5)</button></div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>NIT</th><th>Razón Social</th><th>Contacto</th><th>Plazo</th><th>Cupo</th><th>Saldo</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">900.111.222-3</td><td><strong>Inversiones XYZ</strong></td><td class="td-muted">Carlos Pérez</td><td class="td-muted">30 días</td><td class="td-muted">$500M</td><td class="td-muted">$120M</td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">800.333.444-5</td><td><strong>Comercial Gamma</strong></td><td class="td-muted">Andrés Morales</td><td class="td-muted">45 días</td><td class="td-muted">$300M</td><td class="td-muted">$84M</td><td><span class="badge green">ACTIVO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">700.555.666-7</td><td><strong>Distribuidora Beta</strong></td><td class="td-muted">María León</td><td class="td-muted">30 días</td><td class="td-muted">$150M</td><td class="td-muted">$45M</td><td><span class="badge orange">EN MORA</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td class="td-mono">600.777.888-9</td><td><strong>Constructora Delta</strong></td><td class="td-muted">Jorge Ruiz</td><td class="td-muted">60 días</td><td class="td-muted">$200M</td><td class="td-muted">$22M</td><td><span class="badge red">BLOQUEADO</span></td><td><button class="btn btn-secondary btn-sm btn-icon" onclick="openAppModal('modal-ver-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ USUARIOS ══ -->
+      <div id="view-usuarios" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Usuarios & Roles</h1><p>Usuarios y permisos del módulo FACCAR</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-usuario')">+ Nuevo Usuario</button></div></div>
+        <div class="card"><div class="table-wrap" style="border:none;">
+          <table><thead><tr><th>Usuario</th><th>Cédula</th><th>Rol</th><th>Último Acceso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td><span class="badge blue">ADMIN</span></td><td class="td-muted">Hoy, 09:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#0891b2;">NP</div><strong>Natalia Posada</strong></div></td><td class="td-muted">10987654</td><td><span class="badge cyan">FACTURADOR</span></td><td class="td-muted">Hoy, 10:00</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#16a34a;">HC</div><strong>Hugo Castro</strong></div></td><td class="td-muted">11098765</td><td><span class="badge green">COBRADOR</span></td><td class="td-muted">Hoy, 11:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ REPORTES ══ -->
+      <div id="view-reportes" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Reportes</h1><p>Estadísticas y métricas del módulo FACCAR</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon cyan"></div><span class="stat-trend up">↑ 14%</span></div><div class="stat-value">$842M</div><div class="stat-label">Facturado</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 9%</span></div><div class="stat-value">72.9%</div><div class="stat-label">% Recaudo</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div><span class="stat-trend down">↓ 3%</span></div><div class="stat-value">37 días</div><div class="stat-label">DSO Promedio</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"></div><span class="stat-trend down">↓ 1%</span></div><div class="stat-value">2.8%</div><div class="stat-label">Cartera Vencida %</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Facturación vs Recaudo</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:8px;">Facturación</div><div style="display:flex;flex-direction:column;gap:8px;">
+                <div><div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:11px;"><span>Sep–Feb</span><span class="td-muted">$842M → máx</span></div><div class="progress-bar" style="height:6px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:100%"></div></div></div>
+              </div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);">
+                <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span style="font-size:13px;font-weight:700;">Indicadores Clave</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+                  <div style="display:flex;justify-content:space-between;"><span class="td-muted">Ticket Promedio</span><strong>$17.5M</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span class="td-muted">Clientes Nuevos</span><strong>4</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span class="td-muted">Retención Clientes</span><strong>96%</strong></div>
+                  <div style="display:flex;justify-content:space-between;"><span class="td-muted">Notas Crédito / Facturado</span><strong>3.3%</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Facturación por Cliente</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Inversiones XYZ</span><span style="font-size:12px;color:var(--text-muted);">$180M · 21%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:100%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Comercial Gamma</span><span style="font-size:12px;color:var(--text-muted);">$148M · 17%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:82%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Inversiones Delta</span><span style="font-size:12px;color:var(--text-muted);">$120M · 14%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:67%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Distribuidora Beta</span><span style="font-size:12px;color:var(--text-muted);">$96M · 11%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0891b2;width:53%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;">Otros (58 clientes)</span><span style="font-size:12px;color:var(--text-muted);">$298M · 35%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:var(--gray-400);width:35%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-nueva-factura" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Nueva Factura</div><div class="modal-subtitle">Emitir factura electrónica</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cliente <span>*</span></label><select class="form-select"><option>Inversiones XYZ</option><option>Comercial Gamma</option><option>Distribuidora Beta</option><option>Inversiones Delta</option><option>Constructora Delta</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Condición de Pago <span>*</span></label><select class="form-select"><option>Crédito 30 días</option><option>Crédito 45 días</option><option>Crédito 60 días</option><option>Contado</option></select></div>
+      <div class="form-group"><label class="form-label">Forma de Cobro</label><select class="form-select"><option>Transferencia</option><option>Cheque</option><option>Efectivo</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Descripción / Servicios <span>*</span></label><textarea class="form-textarea" placeholder="Concepto, servicios prestados o productos vendidos..."></textarea></div>
+      <div class="form-group"><label class="form-label">Subtotal <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">IVA %</label><select class="form-select"><option>19%</option><option>5%</option><option>0%</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-factura')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Factura emitida y enviada al cliente','success');closeAppModal('modal-nueva-factura')">Emitir Factura</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-factura" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Factura F-2026-0098</div><div class="modal-subtitle">Inversiones XYZ · Emitida 20/02/2026</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-factura')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div style="padding:16px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div><div style="font-size:13px;font-weight:700;">Inversiones XYZ S.A.S</div><div style="font-size:11px;color:var(--text-muted);">NIT: 900.111.222-3</div><div style="font-size:11px;color:var(--text-muted);">Condición: Crédito 30 días · Vence 22/03/2026</div></div>
+        <span class="badge green">PAGADA</span>
+      </div>
+    </div>
+    <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px;">
+      <table><thead><tr><th>Descripción</th><th>Cant.</th><th>Valor Unit.</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Servicios de Gestión Documental</td><td class="td-muted">1</td><td class="td-muted">$103.448.276</td><td class="td-muted">$103.448.276</td></tr>
+        <tr><td colspan="3" style="text-align:right;font-size:12px;color:var(--text-muted);padding:8px 14px;">Subtotal</td><td class="td-muted">$103.448.276</td></tr>
+        <tr><td colspan="3" style="text-align:right;font-size:12px;color:var(--text-muted);padding:8px 14px;">IVA 19%</td><td class="td-muted">$19.655.172</td></tr>
+        <tr><td colspan="3" style="text-align:right;font-size:13px;font-weight:800;padding:8px 14px;">TOTAL</td><td style="font-weight:900;font-size:15px;">$120.000.000</td></tr>
+      </tbody></table>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-factura')">Cerrar</button><button class="btn btn-secondary" onclick="showToast('Descargando PDF...','info')">Descargar PDF</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-nota" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Nota</div><div class="modal-subtitle">Crédito o débito a factura existente</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-nota')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Nota Crédito</option><option>Nota Débito</option></select></div>
+      <div class="form-group"><label class="form-label">Factura Referencia <span>*</span></label><select class="form-select"><option>F-2026-0098</option><option>F-2026-0097</option><option>F-2026-0096</option><option>F-2026-0095</option></select></div>
+      <div class="form-group"><label class="form-label">Motivo <span>*</span></label><select class="form-select"><option>Devolución</option><option>Descuento comercial</option><option>Error en precio</option><option>Intereses mora</option><option>Otro</option></select></div>
+      <div class="form-group"><label class="form-label">Valor <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group form-full"><label class="form-label">Descripción</label><textarea class="form-textarea" placeholder="Detalle del ajuste..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-nota')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Nota emitida correctamente','success');closeAppModal('modal-nueva-nota')">Emitir</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-recaudo" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Registrar Pago</div><div class="modal-subtitle">Aplicar recaudo a factura</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-recaudo')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cliente <span>*</span></label><select class="form-select"><option>Inversiones XYZ</option><option>Comercial Gamma</option><option>Distribuidora Beta</option><option>Inversiones Delta</option></select></div>
+      <div class="form-group"><label class="form-label">Factura <span>*</span></label><select class="form-select"><option>F-2026-0097 · $84M</option><option>F-2026-0096 · $45M</option><option>F-2026-0095 · $83M</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha Pago <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Valor Recibido <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Forma de Pago <span>*</span></label><select class="form-select"><option>Transferencia</option><option>Cheque</option><option>Efectivo</option></select></div>
+      <div class="form-group"><label class="form-label">Referencia / Comprobante</label><input class="form-input" type="text" placeholder="Nº transacción o cheque"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-recaudo')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Pago registrado correctamente','success');closeAppModal('modal-nuevo-recaudo')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-cliente" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Cliente</div><div class="modal-subtitle">Registrar cliente en FACCAR</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">NIT <span>*</span></label><input class="form-input" type="text" placeholder="000.000.000-0"/></div>
+      <div class="form-group"><label class="form-label">Razón Social <span>*</span></label><input class="form-input" type="text" placeholder="Nombre empresa"/></div>
+      <div class="form-group"><label class="form-label">Contacto <span>*</span></label><input class="form-input" type="text" placeholder="Nombre contacto"/></div>
+      <div class="form-group"><label class="form-label">Email Facturación</label><input class="form-input" type="email" placeholder="facturacion@cliente.com"/></div>
+      <div class="form-group"><label class="form-label">Plazo de Pago</label><select class="form-select"><option>30 días</option><option>45 días</option><option>60 días</option><option>Contado</option></select></div>
+      <div class="form-group"><label class="form-label">Cupo de Crédito</label><input class="form-input" type="number" placeholder="0"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-cliente')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Cliente registrado','success');closeAppModal('modal-nuevo-cliente')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-cliente" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Inversiones XYZ S.A.S</div><div class="modal-subtitle">NIT: 900.111.222-3</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-cliente')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Estado</label><input class="form-input" value="ACTIVO" readonly/></div>
+      <div class="form-group"><label class="form-label">Plazo</label><input class="form-input" value="30 días" readonly/></div>
+      <div class="form-group"><label class="form-label">Cupo Crédito</label><input class="form-input" value="$500.000.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Saldo Actual</label><input class="form-input" value="$120.000.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Total Facturado</label><input class="form-input" value="$1.260.000.000" readonly/></div>
+      <div class="form-group"><label class="form-label">Facturas Activas</label><input class="form-input" value="3 facturas" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-cliente')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Editando cliente...','info')">Editar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-usuario" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Usuario</div><div class="modal-subtitle">Registrar usuario en FACCAR</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-usuario')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000"/></div>
+      <div class="form-group"><label class="form-label">Rol <span>*</span></label><select class="form-select"><option>ADMIN</option><option>FACTURADOR</option><option>COBRADOR</option><option>REVISOR</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="usuario@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Área</label><input class="form-input" value="FACCAR" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-usuario')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Usuario registrado','success');closeAppModal('modal-nuevo-usuario')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/facturacion.js"></script>
+</body>
+</html>

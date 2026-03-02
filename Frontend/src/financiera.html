@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Financiera</title>
+  <link rel="stylesheet" href="../css/finanzas.css"/>
+    <script src="../js/oscuro.js" defer></script>
+    <script src="../js/proteccion.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="logo-area">
+        <div class="logo-icon" style="background:#0f766e;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <div class="l2">FINANCIERA</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">
+          <div class="nav-section-title">Principal</div>
+          <button class="nav-item active" data-nav="dashboard" onclick="showView('dashboard')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Contable</div>
+          <button class="nav-item" data-nav="estados" onclick="showView('estados')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Estados Financieros
+          </button>
+          <button class="nav-item" data-nav="impuestos" onclick="showView('impuestos')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+            Impuestos & Tributario
+            <span class="nav-badge" style="background:#0f766e;">3</span>
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Planeación</div>
+          <button class="nav-item" data-nav="presupuesto" onclick="showView('presupuesto')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Presupuesto
+          </button>
+          <button class="nav-item" data-nav="proyecciones" onclick="showView('proyecciones')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            Proyecciones
+          </button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-title">Control</div>
+          <button class="nav-item" data-nav="analisis" onclick="showView('analisis')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Análisis Financiero
+          </button>
+          <button class="nav-item" data-nav="auditoria" onclick="showView('auditoria')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Auditoría Interna
+          </button>
+          <button class="nav-item" data-nav="usuarios" onclick="showView('usuarios')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Usuarios & Roles
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div class="sidebar-footer">
+      <button class="nav-item" onclick="toggleDark()" style="margin-bottom:4px;">
+        <svg id="dark-icon-sidebar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        Modo Oscuro
+      </button>
+      <button class="logout-btn" onclick="goToModules()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Volver a Módulos
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-subtitle" id="page-subtitle">Resumen general del módulo financiero</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="text" placeholder="Buscar..."/>
+        </div>
+        <button class="icon-btn" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="toggleDark()">
+          <svg id="dark-icon-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <div class="divider-v"></div>
+        <div class="user-chip">
+          <div style="text-align:right;"><div class="user-chip-name">Celso Martínez</div><div class="user-chip-role">Admin</div></div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="viewport">
+
+      <!-- ══ DASHBOARD ══ -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stat-trend up">↑ 14%</span></div><div class="stat-value">$842M</div><div class="stat-label">Ingresos del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon red"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stat-trend down">↑ 6%</span></div><div class="stat-value">$594M</div><div class="stat-label">Egresos del Mes</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div><span class="stat-trend up">↑ 22%</span></div><div class="stat-value">$248M</div><div class="stat-label">Utilidad Bruta</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><span class="stat-trend up">↑ 2%</span></div><div class="stat-value">29.5%</div><div class="stat-label">Margen Bruto</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div><span class="stat-trend up">↑ 3%</span></div><div class="stat-value">1.53</div><div class="stat-label">Razón Corriente</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="stat-trend down">↓ 1</span></div><div class="stat-value">3</div><div class="stat-label">Oblig. Tributarias</div></div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">PyG Resumido</div><div class="card-subtitle">Febrero 2026</div></div><button class="btn btn-secondary btn-sm" onclick="showView('estados')">Ver completo</button></div>
+            <div style="display:flex;flex-direction:column;gap:0;">
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">Ingresos Operacionales</span><strong style="color:#0f766e;">$842.000.000</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--text-muted);">— Costo de Ventas</span><span style="color:#dc2626;">($594.000.000)</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">Utilidad Bruta</span><strong style="color:#16a34a;">$248.000.000</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--text-muted);">— Gastos Operativos</span><span style="color:#dc2626;">($124.000.000)</span></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;font-weight:700;">EBITDA</span><strong style="color:#16a34a;">$124.000.000</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);"><span style="font-size:13px;color:var(--text-muted);">— Intereses y Financieros</span><span style="color:#dc2626;">($38.000.000)</span></div>
+              <div style="display:flex;justify-content:space-between;padding:12px 0;"><span style="font-size:14px;font-weight:900;">UTILIDAD NETA</span><strong style="font-size:16px;color:#0f766e;">$86.000.000</strong></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Indicadores Clave</div><div class="card-subtitle">Feb 2026 vs meta anual</div></div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Margen Neto (meta 12%)</span><span style="font-size:12px;color:var(--text-muted);">10.2%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0f766e;width:85%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">ROE (meta 18%)</span><span style="font-size:12px;color:var(--text-muted);">15.4%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0f766e;width:85%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">ROA (meta 10%)</span><span style="font-size:12px;color:var(--text-muted);">8.6%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0f766e;width:86%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Presupuesto Ejecutado (meta 100%)</span><span style="font-size:12px;color:var(--text-muted);">84%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#0f766e;width:84%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;font-weight:700;">Endeudamiento (meta &lt;30%)</span><span style="font-size:12px;color:var(--text-muted);">22.8%</span></div><div class="progress-bar" style="height:8px;"><div style="height:100%;border-radius:999px;background:#16a34a;width:76%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Evolución Utilidad Neta</div><div class="card-subtitle">Últimos 6 meses</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Sep 2025</span><span class="td-muted">$68M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:79%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Oct 2025</span><span class="td-muted">$72M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:84%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Nov 2025</span><span class="td-muted">$84M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:98%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Dic 2025</span><span class="td-muted">$78M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:91%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Ene 2026</span><span class="td-muted">$74M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:86%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Feb 2026</span><span class="td-muted">$86M ★</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:100%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Obligaciones Próximas</div><div class="card-subtitle">Tributarias y financieras</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="padding:12px;background:#fff7ed;border-radius:10px;border:1.5px solid #fed7aa;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;color:#9a3412;">IVA Bimestral</div><div style="font-size:11px;color:var(--text-muted);">DIAN · Período Ene–Feb 2026</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:700;">$48.000.000</div><span class="badge orange">12 DÍAS</span></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Retefte Mensual</div><div style="font-size:11px;color:var(--text-muted);">DIAN · Febrero 2026</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:700;">$12.400.000</div><span class="badge yellow">18 DÍAS</span></div></div>
+              <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:13px;font-weight:700;">Cuota Crédito Bancolombia</div><div style="font-size:11px;color:var(--text-muted);">Préstamo ordinario</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:700;">$24.000.000</div><span class="badge green">25 DÍAS</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ ESTADOS FINANCIEROS ══ -->
+      <div id="view-estados" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Estados Financieros</h1><p>Balance general, PyG y flujo de caja</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando PDF...','info')">Exportar PDF</button></div></div>
+        <div class="tabs"><button class="tab-btn active" onclick="activateTab(this)">PyG</button><button class="tab-btn" onclick="activateTab(this)">Balance General</button><button class="tab-btn" onclick="activateTab(this)">Flujo de Caja</button></div>
+
+        <!-- PyG -->
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Estado de Resultados (PyG)</div><div class="card-subtitle">Período: Enero – Febrero 2026</div></div></div>
+          <div class="table-wrap" style="border:none;">
+            <table><thead><tr><th>Concepto</th><th>Feb 2026</th><th>Ene 2026</th><th>Var. %</th></tr></thead>
+            <tbody>
+              <tr style="background:var(--gray-50);"><td colspan="4"><strong style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Ingresos</strong></td></tr>
+              <tr><td style="padding-left:24px;">Ingresos Operacionales</td><td style="font-weight:700;color:#0f766e;">$842.000.000</td><td class="td-muted">$738.000.000</td><td><span class="badge green">↑ 14.1%</span></td></tr>
+              <tr><td style="padding-left:24px;">Otros Ingresos</td><td style="font-weight:700;color:#0f766e;">$4.200.000</td><td class="td-muted">$3.800.000</td><td><span class="badge green">↑ 10.5%</span></td></tr>
+              <tr style="background:var(--gray-50);"><td colspan="4"><strong style="font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Costos y Gastos</strong></td></tr>
+              <tr><td style="padding-left:24px;">Costo de Ventas</td><td style="color:#dc2626;">($594.000.000)</td><td class="td-muted">($516.000.000)</td><td><span class="badge red">↑ 15.1%</span></td></tr>
+              <tr><td style="padding-left:24px;">Gastos de Personal</td><td style="color:#dc2626;">($186.000.000)</td><td class="td-muted">($178.000.000)</td><td><span class="badge red">↑ 4.5%</span></td></tr>
+              <tr><td style="padding-left:24px;">Gastos Administrativos</td><td style="color:#dc2626;">($48.000.000)</td><td class="td-muted">($44.000.000)</td><td><span class="badge red">↑ 9.1%</span></td></tr>
+              <tr><td style="padding-left:24px;">Gastos Financieros</td><td style="color:#dc2626;">($38.000.000)</td><td class="td-muted">($38.000.000)</td><td><span class="badge gray" style="background:var(--gray-200);color:var(--text-muted);">0%</span></td></tr>
+              <tr style="border-top:2px solid var(--border);background:var(--gray-50);"><td><strong>UTILIDAD ANTES DE IMPUESTOS</strong></td><td><strong style="font-size:15px;color:#0f766e;">$124.000.000</strong></td><td class="td-muted">$108.000.000</td><td><span class="badge green">↑ 14.8%</span></td></tr>
+              <tr><td style="padding-left:24px;">Impuesto de Renta (35%)</td><td style="color:#dc2626;">($38.000.000)</td><td class="td-muted">($34.000.000)</td><td></td></tr>
+              <tr style="border-top:2px solid #0f766e;"><td><strong style="font-size:14px;">UTILIDAD NETA</strong></td><td><strong style="font-size:17px;color:#0f766e;">$86.000.000</strong></td><td class="td-muted">$74.000.000</td><td><span class="badge green">↑ 16.2%</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PRESUPUESTO ══ -->
+      <div id="view-presupuesto" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Presupuesto</h1><p>Control presupuestal por área y rubro — 2026</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando...','info')">Exportar</button><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-ajuste-presupuesto')">Ajuste Presupuestal</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"></div></div><div class="stat-value">$9.840M</div><div class="stat-label">Presupuesto Anual</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend flat">2/12 meses</span></div><div class="stat-value">$1.580M</div><div class="stat-label">Ejecutado Acum.</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">84%</div><div class="stat-label">% Ejecución (meta mes)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">$8.260M</div><div class="stat-label">Saldo por Ejecutar</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Área / Módulo</th><th>Presup. Anual</th><th>Ejecutado Acum.</th><th>% Ejec.</th><th>Variación</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><strong>GEHNOM — Nómina</strong></td><td class="td-muted">$2.400M</td><td class="td-muted">$372M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#16a34a;width:93%"></div></div><span class="progress-label">93%</span></div></td><td><span style="color:#16a34a;font-weight:700;">+$26M</span></td><td><span class="badge green">NORMAL</span></td></tr>
+            <tr><td><strong>COMPRO — Compras</strong></td><td class="td-muted">$3.600M</td><td class="td-muted">$647M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#f97316;width:108%"></div></div><span class="progress-label">108%</span></div></td><td><span style="color:#dc2626;font-weight:700;">-$47M</span></td><td><span class="badge orange">SOBREJEC.</span></td></tr>
+            <tr><td><strong>MARCOM — Marketing</strong></td><td class="td-muted">$960M</td><td class="td-muted">$96M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#16a34a;width:60%"></div></div><span class="progress-label">60%</span></div></td><td><span style="color:#16a34a;font-weight:700;">+$64M</span></td><td><span class="badge green">NORMAL</span></td></tr>
+            <tr><td><strong>SESATR — SST</strong></td><td class="td-muted">$120M</td><td class="td-muted">$16M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#16a34a;width:80%"></div></div><span class="progress-label">80%</span></div></td><td><span style="color:#16a34a;font-weight:700;">+$4M</span></td><td><span class="badge green">NORMAL</span></td></tr>
+            <tr><td><strong>TESCXP — Financieros</strong></td><td class="td-muted">$480M</td><td class="td-muted">$76M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#16a34a;width:95%"></div></div><span class="progress-label">95%</span></div></td><td><span style="color:#16a34a;font-weight:700;">+$4M</span></td><td><span class="badge green">NORMAL</span></td></tr>
+            <tr><td><strong>Otros / Admin.</strong></td><td class="td-muted">$2.280M</td><td class="td-muted">$373M</td><td><div class="progress-wrap" style="min-width:110px;"><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#16a34a;width:98%"></div></div><span class="progress-label">98%</span></div></td><td><span style="color:#16a34a;font-weight:700;">+$7M</span></td><td><span class="badge green">NORMAL</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ ANÁLISIS ══ -->
+      <div id="view-analisis" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Análisis Financiero</h1><p>Indicadores y ratios financieros</p></div><div class="page-header-right"><button class="btn btn-secondary btn-sm" onclick="showToast('Exportando análisis...','info')">Exportar</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div><span class="stat-trend up">↑ 2%</span></div><div class="stat-value">29.5%</div><div class="stat-label">Margen Bruto</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"></div><span class="stat-trend up">↑ 1%</span></div><div class="stat-value">10.2%</div><div class="stat-label">Margen Neto</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div><span class="stat-trend up">↑ 0.4%</span></div><div class="stat-value">15.4%</div><div class="stat-label">ROE</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon purple"></div><span class="stat-trend up">↑ 0.2%</span></div><div class="stat-value">8.6%</div><div class="stat-label">ROA</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ratios de Liquidez</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Razón Corriente</span><strong style="color:#16a34a;font-size:16px;">1.53</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: > 1.2 · Por cada $1 deuda corriente tiene $1.53 en activos corrientes</div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Prueba Ácida</span><strong style="color:#16a34a;font-size:16px;">1.28</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: > 1.0 · Sin contar inventarios</div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Capital de Trabajo</span><strong style="color:#16a34a;font-size:16px;">$312M</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Activos corrientes - pasivos corrientes</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ratios de Endeudamiento</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Endeudamiento Total</span><strong style="color:#0f766e;font-size:16px;">22.8%</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: < 30% · Saludable</div><div class="progress-bar" style="margin-top:8px;height:6px;"><div style="height:100%;border-radius:999px;background:#0f766e;width:76%"></div></div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Deuda / Patrimonio</span><strong style="color:#0f766e;font-size:16px;">0.30x</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Meta: < 0.5x · Por cada $1 de patrimonio debe $0.30</div></div>
+              <div style="padding:14px;background:var(--gray-50);border-radius:12px;border:1px solid var(--border);"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;font-weight:700;">Cobertura de Intereses</span><strong style="color:#0f766e;font-size:16px;">3.26x</strong></div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">EBITDA / Gastos financieros</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PROYECCIONES ══ -->
+      <div id="view-proyecciones" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Proyecciones</h1><p>Escenarios y proyecciones financieras</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-proyeccion')">+ Nueva Proyección</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">$10.320M</div><div class="stat-label">Ingresos Proyectados 2026</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"></div></div><div class="stat-value">$1.068M</div><div class="stat-label">Utilidad Proyectada 2026</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">10.3%</div><div class="stat-label">Margen Proyectado</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Escenarios Activos</div></div>
+        </div>
+        <div class="grid-2" style="gap:20px;">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Escenario Base — 2026</div><div class="card-subtitle">Crecimiento 15% vs 2025</div></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Mar 2026</span><span class="td-muted">$880M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:85%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Abr 2026</span><span class="td-muted">$860M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:83%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>May 2026</span><span class="td-muted">$900M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:87%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Jun 2026</span><span class="td-muted">$920M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:89%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Q3 2026</span><span class="td-muted">$2.820M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:91%"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;"><span>Q4 2026</span><span class="td-muted">$3.200M</span></div><div class="progress-bar"><div style="height:100%;border-radius:999px;background:#0f766e;width:100%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Comparación de Escenarios</div></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="padding:14px;background:#dcfce7;border-radius:12px;border:1px solid #bbf7d0;"><div style="font-size:13px;font-weight:800;color:#166534;">Escenario Optimista (+25%)</div><div style="font-size:20px;font-weight:900;color:#16a34a;margin:4px 0;">$11.500M</div><div style="font-size:11px;color:#166534;">Nuevos clientes + expansión servicios</div></div>
+              <div style="padding:14px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0;"><div style="font-size:13px;font-weight:800;color:#0f766e;">Escenario Base (+15%)</div><div style="font-size:20px;font-weight:900;color:#0f766e;margin:4px 0;">$10.320M</div><div style="font-size:11px;color:#0f766e;">Crecimiento orgánico esperado</div></div>
+              <div style="padding:14px;background:#fff7ed;border-radius:12px;border:1px solid #fed7aa;"><div style="font-size:13px;font-weight:800;color:#9a3412;">Escenario Conservador (+5%)</div><div style="font-size:20px;font-weight:900;color:#f97316;margin:4px 0;">$9.450M</div><div style="font-size:11px;color:#9a3412;">Contracción mercado, sin nuevos clientes</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ IMPUESTOS ══ -->
+      <div id="view-impuestos" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Impuestos & Tributario</h1><p>Obligaciones fiscales y declaraciones</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-obligacion-trib')">+ Nueva Obligación</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">3</div><div class="stat-label">Obligaciones Próximas</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">8</div><div class="stat-label">Declaraciones al Día</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"></div></div><div class="stat-value">$84M</div><div class="stat-label">Impuesto Renta Est.</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">$48M</div><div class="stat-label">IVA a Pagar</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Obligación</th><th>Período</th><th>Vencimiento</th><th>Valor Est.</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IVA Bimestral</strong></td><td class="td-muted">Ene–Feb 2026</td><td class="td-muted" style="color:#f97316;">12/03/2026</td><td class="td-muted">$48.000.000</td><td><span class="badge orange">POR DECLARAR</span></td><td><button class="btn btn-primary btn-sm" onclick="showToast('Preparando declaración...','info')">Declarar</button></td></tr>
+            <tr><td><strong>Retención en la Fuente</strong></td><td class="td-muted">Febrero 2026</td><td class="td-muted">18/03/2026</td><td class="td-muted">$12.400.000</td><td><span class="badge orange">POR DECLARAR</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Preparando declaración...','info')">Declarar</button></td></tr>
+            <tr><td><strong>ICA Bimestral</strong></td><td class="td-muted">Ene–Feb 2026</td><td class="td-muted">20/03/2026</td><td class="td-muted">$8.200.000</td><td><span class="badge yellow">PENDIENTE</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Preparando declaración...','info')">Declarar</button></td></tr>
+            <tr><td><strong>IVA Bimestral</strong></td><td class="td-muted">Nov–Dic 2025</td><td class="td-muted">10/01/2026</td><td class="td-muted">$44.000.000</td><td><span class="badge green">PRESENTADA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Impuesto de Renta</strong></td><td class="td-muted">Año gravable 2025</td><td class="td-muted">Apr 2026</td><td class="td-muted">$84.000.000</td><td><span class="badge blue">EN PREPARACIÓN</span></td><td><button class="btn btn-secondary btn-sm" onclick="showToast('Abriendo declaración...','info')">Ver</button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ AUDITORÍA ══ -->
+      <div id="view-auditoria" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Auditoría Interna</h1><p>Control interno y cumplimiento</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nueva-auditoria')">+ Nueva Auditoría</button></div></div>
+        <div class="stats-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon blue"></div></div><div class="stat-value">2</div><div class="stat-label">En Curso</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon green"></div></div><div class="stat-value">6</div><div class="stat-label">Completadas (año)</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon orange"></div></div><div class="stat-value">12</div><div class="stat-label">Hallazgos Abiertos</div></div>
+          <div class="stat-card"><div class="stat-header"><div class="stat-icon teal" style="background:#ccfbf1;color:#0f766e;"></div></div><div class="stat-value">94%</div><div class="stat-label">Cumplimiento Control Interno</div></div>
+        </div>
+        <div class="card" style="padding:0;"><div class="table-wrap" style="border:none;border-radius:16px;">
+          <table><thead><tr><th>Auditoría</th><th>Módulo / Área</th><th>Tipo</th><th>Período</th><th>Hallazgos</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Auditoría FACCAR</strong></td><td><span class="badge cyan">FACCAR</span></td><td><span class="badge blue">INTERNA</span></td><td class="td-muted">Feb 2026</td><td class="td-muted">4 abiertos</td><td><span class="badge blue">EN CURSO</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-auditoria')">Ver</button></td></tr>
+            <tr><td><strong>Auditoría COMPRO</strong></td><td><span class="badge purple">COMPRO</span></td><td><span class="badge blue">INTERNA</span></td><td class="td-muted">Ene 2026</td><td class="td-muted">6 abiertos</td><td><span class="badge blue">EN CURSO</span></td><td><button class="btn btn-secondary btn-sm" onclick="openAppModal('modal-ver-auditoria')">Ver</button></td></tr>
+            <tr><td><strong>Auditoría TESCXP</strong></td><td><span class="badge green">TESCXP</span></td><td><span class="badge blue">INTERNA</span></td><td class="td-muted">Dic 2025</td><td class="td-muted">2 cerrados</td><td><span class="badge green">CERRADA</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+            <tr><td><strong>Revisora Fiscal</strong></td><td><span class="badge orange">GENERAL</span></td><td><span class="badge orange">EXTERNA</span></td><td class="td-muted">2025 año completo</td><td class="td-muted">Sin salvedades</td><td><span class="badge green">DICTAMEN OK</span></td><td><button class="btn btn-secondary btn-sm btn-icon"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+      <!-- ══ USUARIOS ══ -->
+      <div id="view-usuarios" class="view">
+        <div class="page-header"><div class="page-header-left"><h1>Usuarios & Roles</h1><p>Usuarios y permisos del módulo FINANZ</p></div><div class="page-header-right"><button class="btn btn-primary btn-sm" onclick="openAppModal('modal-nuevo-usuario')">+ Nuevo Usuario</button></div></div>
+        <div class="card"><div class="table-wrap" style="border:none;">
+          <table><thead><tr><th>Usuario</th><th>Cédula</th><th>Rol</th><th>Último Acceso</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;">CM</div><strong>Celso Martínez</strong></div></td><td class="td-muted">10234567</td><td><span class="badge blue">ADMIN</span></td><td class="td-muted">Hoy, 09:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#0f766e;">BQ</div><strong>Beatriz Quiroz</strong></div></td><td class="td-muted">11123456</td><td><span class="badge teal" style="background:#ccfbf1;color:#0f766e;">GERENTE FIN.</span></td><td class="td-muted">Hoy, 08:15</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#7c3aed;">FC</div><strong>Felipe Carvajal</strong></div></td><td class="td-muted">11234567</td><td><span class="badge purple">ANALISTA FIN.</span></td><td class="td-muted">Hoy, 10:20</td><td><span class="badge green">ACTIVO</span></td></tr>
+            <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="width:30px;height:30px;font-size:11px;background:#0891b2;">AT</div><strong>Alejandra Torres</strong></div></td><td class="td-muted">11345678</td><td><span class="badge cyan">AUDITORA</span></td><td class="td-muted">Ayer, 16:30</td><td><span class="badge green">ACTIVO</span></td></tr>
+          </tbody></table>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALES ══ -->
+<div id="modal-ajuste-presupuesto" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Ajuste Presupuestal</div><div class="modal-subtitle">Modificar apropiación de un rubro</div></div><button class="modal-close" onclick="closeAppModal('modal-ajuste-presupuesto')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Área / Módulo <span>*</span></label><select class="form-select"><option>COMPRO</option><option>GEHNOM</option><option>MARCOM</option><option>SESATR</option><option>TESCXP</option></select></div>
+      <div class="form-group"><label class="form-label">Tipo de Ajuste <span>*</span></label><select class="form-select"><option>Adición</option><option>Reducción</option><option>Traslado entre rubros</option></select></div>
+      <div class="form-group"><label class="form-label">Valor Ajuste <span>*</span></label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Requiere Aprobación</label><select class="form-select"><option>Junta Directiva</option><option>Gerencia General</option><option>Comité Financiero</option></select></div>
+      <div class="form-group form-full"><label class="form-label">Justificación <span>*</span></label><textarea class="form-textarea" placeholder="Motivo del ajuste presupuestal..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ajuste-presupuesto')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Ajuste enviado a aprobación','success');closeAppModal('modal-ajuste-presupuesto')">Enviar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-proyeccion" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Proyección</div><div class="modal-subtitle">Crear escenario financiero</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-proyeccion')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Nombre del Escenario <span>*</span></label><input class="form-input" type="text" placeholder="Ej: Escenario Base 2027"/></div>
+      <div class="form-group"><label class="form-label">Tipo</label><select class="form-select"><option>Optimista</option><option>Base</option><option>Conservador</option><option>Estrés</option></select></div>
+      <div class="form-group"><label class="form-label">Año Proyectado <span>*</span></label><input class="form-input" type="number" placeholder="2027"/></div>
+      <div class="form-group"><label class="form-label">Crecimiento Esperado %</label><input class="form-input" type="number" placeholder="15"/></div>
+      <div class="form-group form-full"><label class="form-label">Supuestos y Premisas</label><textarea class="form-textarea" placeholder="Variables macroeconómicas, planes de expansión..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-proyeccion')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Proyección creada','success');closeAppModal('modal-nueva-proyeccion')">Crear</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-obligacion-trib" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Obligación Tributaria</div><div class="modal-subtitle">Registrar impuesto o declaración</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-obligacion-trib')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>IVA</option><option>Retención en la Fuente</option><option>ICA</option><option>Impuesto de Renta</option><option>CREE</option><option>Otro</option></select></div>
+      <div class="form-group"><label class="form-label">Período <span>*</span></label><input class="form-input" type="text" placeholder="Ej: Mar–Abr 2026"/></div>
+      <div class="form-group"><label class="form-label">Vencimiento <span>*</span></label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Valor Estimado</label><input class="form-input" type="number" placeholder="0"/></div>
+      <div class="form-group"><label class="form-label">Responsable</label><select class="form-select"><option>Beatriz Quiroz</option><option>Felipe Carvajal</option><option>Celso Martínez</option></select></div>
+      <div class="form-group"><label class="form-label">Ente</label><select class="form-select"><option>DIAN</option><option>Secretaría de Hacienda</option><option>UGPP</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-obligacion-trib')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Obligación registrada','success');closeAppModal('modal-nueva-obligacion-trib')">Registrar</button></div>
+  </div>
+</div>
+
+<div id="modal-nueva-auditoria" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nueva Auditoría</div><div class="modal-subtitle">Programar proceso de auditoría</div></div><button class="modal-close" onclick="closeAppModal('modal-nueva-auditoria')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Módulo / Área <span>*</span></label><select class="form-select"><option>FACCAR</option><option>COMPRO</option><option>TESCXP</option><option>CONPRE</option><option>GEHNOM</option><option>General</option></select></div>
+      <div class="form-group"><label class="form-label">Tipo <span>*</span></label><select class="form-select"><option>Interna</option><option>Externa</option><option>Revisora Fiscal</option></select></div>
+      <div class="form-group"><label class="form-label">Período Auditado <span>*</span></label><input class="form-input" type="text" placeholder="Ej: Q1 2026"/></div>
+      <div class="form-group"><label class="form-label">Fecha Inicio</label><input class="form-input" type="date"/></div>
+      <div class="form-group"><label class="form-label">Auditor Responsable</label><select class="form-select"><option>Alejandra Torres</option><option>Felipe Carvajal</option><option>Externo</option></select></div>
+      <div class="form-group"><label class="form-label">Alcance</label><select class="form-select"><option>Financiero</option><option>Operativo</option><option>Cumplimiento</option><option>Integral</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nueva-auditoria')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Auditoría programada','success');closeAppModal('modal-nueva-auditoria')">Programar</button></div>
+  </div>
+</div>
+
+<div id="modal-ver-auditoria" class="app-modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div><div class="modal-title">Auditoría FACCAR — Febrero 2026</div><div class="modal-subtitle">Interna · Auditora: A. Torres · En curso</div></div><button class="modal-close" onclick="closeAppModal('modal-ver-auditoria')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px;background:#fef2f2;border-radius:10px;border:1.5px solid #fca5a5;"><div style="font-size:13px;font-weight:700;color:#991b1b;">H-001: Facturas sin firma de aprobación en 3 casos</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Criterio: Control interno de aprobación · Responsable: N. Posada · Fecha límite: 15/03/2026</div><div style="margin-top:6px;"><span class="badge orange">ABIERTO</span></div></div>
+      <div style="padding:12px;background:#fef2f2;border-radius:10px;border:1.5px solid #fca5a5;"><div style="font-size:13px;font-weight:700;color:#991b1b;">H-002: Recaudo no aplicado a factura en 48h (2 casos)</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Criterio: Política de recaudos · Responsable: H. Castro · Fecha límite: 10/03/2026</div><div style="margin-top:6px;"><span class="badge orange">ABIERTO</span></div></div>
+      <div style="padding:12px;background:var(--gray-50);border-radius:10px;border:1px solid var(--border);"><div style="font-size:13px;font-weight:700;">H-003: Nota crédito emitida sin respaldo documental</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Criterio: Política de notas crédito · Cerrado 25/02/2026</div><div style="margin-top:6px;"><span class="badge green">CERRADO</span></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-ver-auditoria')">Cerrar</button><button class="btn btn-primary" onclick="showToast('Descargando informe...','info')">Descargar</button></div>
+  </div>
+</div>
+
+<div id="modal-nuevo-usuario" class="app-modal-overlay">
+  <div class="modal">
+    <div class="modal-header"><div><div class="modal-title">Nuevo Usuario</div><div class="modal-subtitle">Registrar usuario en FINANZ</div></div><button class="modal-close" onclick="closeAppModal('modal-nuevo-usuario')"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Cédula <span>*</span></label><input class="form-input" type="number" placeholder="10000000"/></div>
+      <div class="form-group"><label class="form-label">Rol <span>*</span></label><select class="form-select"><option>ADMIN</option><option>GERENTE FIN.</option><option>ANALISTA FIN.</option><option>AUDITORA</option><option>TRIBUTARISTA</option></select></div>
+      <div class="form-group"><label class="form-label">Nombre <span>*</span></label><input class="form-input" type="text" placeholder="Nombres"/></div>
+      <div class="form-group"><label class="form-label">Apellido <span>*</span></label><input class="form-input" type="text" placeholder="Apellidos"/></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="usuario@empresa.com"/></div>
+      <div class="form-group"><label class="form-label">Área</label><input class="form-input" value="FINANZ" readonly/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAppModal('modal-nuevo-usuario')">Cancelar</button><button class="btn btn-primary" onclick="showToast('Usuario registrado','success');closeAppModal('modal-nuevo-usuario')">Registrar</button></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="../js/finanzas.js"></script>
+</body>
+</html>
